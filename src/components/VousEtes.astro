@@ -1,0 +1,19 @@
+---
+// Menu secondaire « Vous êtes ? » (variante D). Vrais liens <a>, sans JavaScript, sans choix mémorisé.
+// size="home" : puces de taille moyenne sous le bandeau d'accueil ; size="footer" : discret, dans le pied de page.
+import { getVariant, pathOf } from '../data/variants';
+interface Props { variant: string; size?: 'home' | 'footer'; }
+const { variant, size = 'home' } = Astro.props;
+const sec = getVariant(variant).secondary;
+const items = (sec?.items ?? []).map((i) => ({ ...i, href: pathOf(variant, i.id) })).filter((i) => i.href);
+---
+{sec && items.length > 0 && (
+  <nav class={`vous vous--${size}`} aria-label={sec.title}>
+    <h2 class="vous__title">{sec.title}</h2>
+    <ul>
+      {items.map((i) => (
+        <li><a href={i.href}><span class="vous__name">{i.label}</span>{size === 'home' && i.sub && <span class="vous__sub">{i.sub}</span>}</a></li>
+      ))}
+    </ul>
+  </nav>
+)}

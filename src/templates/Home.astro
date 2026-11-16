@@ -3,7 +3,8 @@
 import HomeA from './HomeA.astro';
 import HomeB from './HomeB.astro';
 import HomeC from './HomeC.astro';
+import HomeD from './HomeD.astro';
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
 ---
-{variant === 'a' ? <HomeA variant={variant} id={id} /> : variant === 'b' ? <HomeB variant={variant} id={id} /> : <HomeC variant={variant} id={id} />}
+{variant === 'a' ? <HomeA variant={variant} id={id} /> : variant === 'b' ? <HomeB variant={variant} id={id} /> : variant === 'd' ? <HomeD variant={variant} id={id} /> : <HomeC variant={variant} id={id} />}

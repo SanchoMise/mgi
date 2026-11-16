@@ -1,0 +1,44 @@
+---
+// Ateliers scolaires (variante D) : note d'intention + exemples par niveau qui pointent vers la galerie filtrée.
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Related from '../components/Related.astro';
+import Visual from '../components/Visual.astro';
+import Apostrophe from '../components/Apostrophe.astro';
+import { rich } from '../lib/text';
+import { getPage } from '../data/pages';
+import { pathOf } from '../data/variants';
+interface Props { variant: string; id: string; }
+const { variant, id } = Astro.props;
+const page = getPage(id);
+const gallery = pathOf(variant, 'realisations');
+const contact = pathOf(variant, 'contact')!;
+---
+<PageHero id={id} />
+<section class="section" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2 style="font-size:1.4rem">Note d'intention</h2>
+      {page.body?.map((p) => <p set:html={rich(p)} />)}
+      <p style="margin-top:1.25rem"><a class="btn" href={contact}>Contacter la MGI <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <Visual tone="accent" ratio="4 / 3" label="Photo d'un atelier en classe [à fournir]" />
+  </div>
+</section>
+<Section tone="soft" title="Des exemples par niveau" eyebrow="Réalisations">
+  <div class="grid">
+    {page.levels?.map((l, n) => (
+      <a class="card reveal" style={`--i:${n}`} href={`${gallery}?public=${encodeURIComponent(l.filter)}`}>
+        <Apostrophe />
+        <h3>{l.name}</h3>
+        <p set:html={rich(l.sub)} />
+        <span class="go">Voir la galerie <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+</Section>
+<Section title="Pour construire votre projet">
+  <CardGrid variant={variant} ids={page.cards ?? []} />
+</Section>
+<Related variant={variant} ids={page.related} />

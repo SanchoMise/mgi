@@ -1,6 +1,7 @@
 ---
 import PageHero from '../components/PageHero.astro';
 import Related from '../components/Related.astro';
+import GalleryLink from '../components/GalleryLink.astro';
 import { rich } from '../lib/text';
 import { getPage } from '../data/pages';
 interface Props { variant: string; id: string; }
@@ -12,6 +13,9 @@ const page = getPage(id);
   <div class="wrap prose">
     <div>
       {page.body?.map((p) => <p set:html={rich(p)} />)}
+      {page.cta && <p style="margin-top:1.5rem"><a class="btn" href={page.cta.href} target="_blank" rel="noopener">{page.cta.label} <span class="arrow" aria-hidden="true">→</span></a></p>}
+      {page.cta?.note && <p class="note" set:html={rich(page.cta.note)} />}
+      <GalleryLink variant={variant} id={id} />
       {page.faq && <div style="margin-top:2rem"><h2 style="font-size:1.4rem">Questions fréquentes</h2>{/* FAQPage */}</div>}
     </div>
   </div>

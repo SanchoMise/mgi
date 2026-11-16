@@ -7,6 +7,7 @@ export interface Node {
   slug?: string;      // remplace le slug par défaut de la page dans cette variante
   label?: string;     // remplace le libellé de menu dans cette variante
   nav?: boolean;      // false : absent du menu principal (présent dans le pied de page)
+  galleryFilter?: string; // affiche un lien vers la galerie des ateliers, déjà filtrée sur ce public
   children?: Node[];
 }
 
@@ -16,6 +17,10 @@ export interface Variant {
   tagline: string;
   description: string;
   root: Node;         // la racine est toujours la page « home »
+  cta?: string;       // page du bouton d'action de l'en-tête (défaut : inscription / stages)
+  defaultSeason?: string; // saison de theme.json appliquée par défaut dans cette variante
+  secondary?: { title: string; items: { id: string; label: string; sub?: string }[] };  // menu « Vous êtes ? »
+  discover?: { title: string; ids: string[] };  // colonne supplémentaire du pied de page
 }
 
 const f = (slug: string): Node => ({ id: `formation-${slug}` });
@@ -88,6 +93,43 @@ export const VARIANTS: Variant[] = [
         { id: 'ecoles', children: [{ id: 'ateliers-classe' }, { id: 'parcours-croises' }] },
         maison,
         { id: 'ressources', nav: false, children: [{ id: 'realisations', children: [{ id: 'real-cines' }, { id: 'real-etranges' }] }, { id: 'agenda' }, { id: 'themes' }] },
+      ],
+    },
+  },
+  {
+    key: 'd',
+    name: 'Variante D',
+    tagline: 'Après la réunion du 13/11',
+    description: 'Hybride (C) avec un menu secondaire « Vous êtes ? », les champs artistiques relayés depuis l\'accueil, une Actualité et des Témoignages, Newsletter et Soutenez-nous dans le menu principal.',
+    cta: 'soutenir',
+    defaultSeason: 'mgi-violet',
+    secondary: {
+      title: 'Vous êtes ?',
+      items: [
+        { id: 'tarifs-inscription', label: 'Parent', sub: 'Tarifs et inscription' },
+        { id: 'stages-ados', label: 'Ado', sub: 'Stages et ateliers' },
+        { id: 'scolaires', label: 'Professeur·e', sub: 'Ateliers scolaires' },
+        { id: 'relais-social', label: 'Relais du champ social' },
+        { id: 'entreprises', label: 'Entreprise', sub: 'Team building, location' },
+        { id: 'soutenir', label: 'Mécène', sub: 'Soutenir la MGI' },
+      ],
+    },
+    discover: { title: 'À découvrir', ids: ['actualite', 'temoignages', 'disc-theatre', 'disc-photo', 'disc-video', 'realisations'] },
+    root: {
+      id: 'home',
+      children: [
+        { id: 'stages-ados', galleryFilter: 'Ateliers vacances', children: [{ id: 'stage-photo' }, { id: 'stage-video' }, { id: 'stage-theatre' }, { id: 'samedis' }, { id: 'stage-3e' }, { id: 'tarifs-inscription' }] },
+        { id: 'formations', slug: 'formation-pro', label: 'Formation pro', children: [...formationNodes(), { id: 'artistes' }] },
+        { id: 'scolaires', galleryFilter: 'Scolaire', children: [{ id: 'ateliers-classe' }, { id: 'parcours-croises' }] },
+        maison,
+        { id: 'newsletter' },
+        { id: 'soutenir', nav: false },
+        { id: 'actualite', nav: false },
+        { id: 'temoignages', nav: false },
+        { id: 'disc-theatre', nav: false }, { id: 'disc-photo', nav: false }, { id: 'disc-video', nav: false },
+        { id: 'relais-social', nav: false, galleryFilter: 'Champ social' },
+        { id: 'entreprises', nav: false, children: [{ id: 'accueil-espaces' }] },
+        { id: 'ressources', nav: false, children: [{ id: 'realisations', children: [{ id: 'real-cines' }, { id: 'real-etranges' }] }, { id: 'themes' }] },
       ],
     },
   },

@@ -1,6 +1,8 @@
 # Prototype d'arborescence — Maison du Geste et de l'Image
 
-Minisite statique (Astro) pour **comparer trois arborescences** du futur site de la MGI (variantes A, B, C), tester un **système de couleurs saisonnier** et collecter les retours du client. Ce n'est **pas** le site final : il est non indexé et une partie du contenu est factice (`[à compléter]`).
+Minisite statique (Astro) pour **comparer quatre arborescences** du futur site de la MGI (variantes A, B, C et D), tester un **système de couleurs saisonnier** et collecter les retours du client. Ce n'est **pas** le site final : il est non indexé et une partie du contenu est factice (`[à compléter]`).
+
+La variante **D** intègre les retours de la réunion du 13/11 ([`docs/retours-13-11.md`](docs/retours-13-11.md)) ; A, B et C sont conservées à l'identique.
 
 Documents de travail dans [`docs/`](docs/) : `inventaire.md` (+ `.csv`), `arborescences.md`, `questions.md`, `brief-mgi-arborescence.md`.
 
@@ -9,7 +11,7 @@ Documents de travail dans [`docs/`](docs/) : `inventaire.md` (+ `.csv`), `arbore
 ```bash
 npm install
 npm run dev            # http://localhost:4321
-npm run build          # génère dist/ (111 pages)
+npm run build          # génère dist/ (154 pages)
 npm run check:contrast # vérifie les contrastes WCAG de toutes les saisons
 ```
 

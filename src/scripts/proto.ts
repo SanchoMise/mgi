@@ -12,7 +12,10 @@ const store = {
   del: (k: string) => { try { localStorage.removeItem(k); } catch { /* idem */ } },
 };
 
-const defaultPrimary = () => theme.seasons.find((s) => s.id === theme.default)!.primary;
+const defaultPrimary = () => {
+  const fromVariant = document.querySelector<HTMLElement>('[data-proto]')?.dataset.defaultPrimary;
+  return fromVariant || theme.seasons.find((s) => s.id === theme.default)!.primary;
+};
 const currentPrimary = () => store.get(LS_PRIMARY) ?? defaultPrimary();
 
 function applyPrimary(hex: string, persist = true) {
@@ -138,6 +141,10 @@ function initPage() {
       c.hidden = !!b.dataset.filter && !c.dataset.tags!.split('|').includes(b.dataset.filter);
     });
   }));
+
+  /* ---- galerie : filtre par défaut venu de l'URL (?public=Scolaire) : modifiable ensuite ---- */
+  const wanted = new URLSearchParams(location.search).get('public');
+  if (wanted) [...filters].find((b) => b.dataset.filter === wanted)?.click();
 
   /* ---- accueil B : filtre « Je suis… » ---- */
   const bRows = document.querySelector<HTMLElement>('[data-brows]');

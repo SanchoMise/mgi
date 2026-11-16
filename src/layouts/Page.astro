@@ -14,6 +14,9 @@ import Contact from '../templates/Contact.astro';
 import Realisation from '../templates/Realisation.astro';
 import Gallery from '../templates/Gallery.astro';
 import Discipline from '../templates/Discipline.astro';
+import Scolaire from '../templates/Scolaire.astro';
+import Actualite from '../templates/Actualite.astro';
+import Newsletter from '../templates/Newsletter.astro';
 import { getPage, type Template } from '../data/pages';
 import { pathOf } from '../data/variants';
 
@@ -23,11 +26,11 @@ const page = getPage(id);
 const path = pathOf(variant, id)!;
 const map: Record<Template, any> = {
   home: Home, hub: Hub, stage: Offer, ecole: Offer, formation: Offer, text: TextPage,
-  lieu: Lieu, contact: Contact, realisation: Realisation, gallery: Gallery, discipline: Discipline,
+  lieu: Lieu, contact: Contact, realisation: Realisation, gallery: Gallery, discipline: Discipline, scolaire: Scolaire, actualite: Actualite, newsletter: Newsletter,
 };
 const Body = map[page.template];
 ---
-<Base title={page.title} description={page.description}>
+<Base title={page.title} description={page.description} variant={variant}>
   <ProtoBar variant={variant} id={id} path={path} />
   <Header variant={variant} id={id} />
   {id !== 'home' && <Breadcrumb variant={variant} id={id} />}

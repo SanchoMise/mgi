@@ -4,7 +4,8 @@
 
 export type Template =
   | 'home' | 'hub' | 'stage' | 'ecole' | 'formation' | 'lieu' | 'realisation'
-  | 'discipline' | 'text' | 'gallery' | 'contact';
+  | 'discipline' | 'text' | 'gallery' | 'contact'
+  | 'scolaire' | 'actualite' | 'newsletter';   // gabarits ajoutés pour la variante D (retours MGI du 13/11)
 
 export type Source = 'réel' | 'adapté' | 'à compléter';
 
@@ -32,7 +33,17 @@ export interface PageDef {
   faq?: Faq[];
   tags?: string[];
   discipline?: string;
+  cta?: { label: string; href: string; note?: string };            // bouton principal d'une page texte (ex. don)
+  levels?: { name: string; sub: string; filter: string }[];       // gabarit « scolaire » : exemples par niveau → galerie
+  lists?: { id: string; label: string; sub: string }[];           // gabarit « newsletter » : listes au choix
 }
+
+/** Événements à venir (source : agenda actuel du site). Partagé par la page Actualité et l'accueil de la variante D. */
+export const EVENTS: { date: string; title: string; tag: string }[] = [
+  { date: 'Jeudi 3 décembre', title: 'Contrechamps, Clara Baum : carte blanche #3', tag: 'Vidéo' },
+  { date: 'Vacances d\'hiver · dates à compléter', title: 'Stages ados 12-16 ans : photo, théâtre, vidéo', tag: 'Stages ados' },
+  { date: 'Les samedis · dates à compléter', title: 'Haut-Parleurs : ateliers gratuits 15-20 ans', tag: 'Ateliers du samedi' },
+];
 
 const T = '[à compléter]';
 
@@ -434,6 +445,110 @@ const pages: PageDef[] = [
     related: ['realisations', 'ateliers-classe'],
   },
 
+  /* ---------- Variante D : pages demandées par la MGI (réunion du 13 novembre 2026) ---------- */
+  {
+    id: 'scolaires', slug: 'ateliers-scolaires', label: 'Ateliers scolaires', template: 'scolaire',
+    title: 'Ateliers scolaires à Paris : théâtre, photo, vidéo, de la maternelle au lycée | MGI',
+    description: "Parcours artistiques avec une classe, de la maternelle à la terminale : note d'intention, exemples de réalisations par niveau, prise de contact. MGI, Paris 1er.",
+    h1: 'Ateliers scolaires',
+    lead: "De la maternelle à la terminale, un parcours artistique construit avec l'enseignant·e et un·e artiste.",
+    body: [
+      "Note d'intention de la MGI sur les ateliers scolaires : [à compléter, texte à rédiger par l'équipe].",
+      "Théâtre, vidéo et photographie sont les trois disciplines principales ; elles peuvent s'articuler selon les objectifs artistiques et pédagogiques.",
+    ],
+    levels: [
+      { name: 'Maternelle et élémentaire', sub: '[exemples à compléter]', filter: 'Scolaire' },
+      { name: 'Collège', sub: 'dont ULIS et SEGPA · [exemples à compléter]', filter: 'Scolaire' },
+      { name: 'Lycée', sub: 'général, technologique, professionnel · [exemples à compléter]', filter: 'Scolaire' },
+    ],
+    source: 'adapté', audience: 'Enseignant·es',
+    schema: ['Course', 'FAQPage'],
+    cards: ['ateliers-classe', 'parcours-croises', 'stage-3e'],
+    related: ['formations', 'lieu-acces', 'contact'],
+  },
+  {
+    id: 'actualite', slug: 'actualite', label: 'Actualité', template: 'actualite',
+    title: 'Actualité et agenda de la MGI : événements, stages, résidences | Paris',
+    description: "Prochains événements de la Maison du Geste et de l'Image (cartes blanches, résidences, stages) et actualités reprises de la newsletter.",
+    h1: 'Actualité et agenda',
+    lead: "Les prochains rendez-vous et les nouvelles de la Maison, au même endroit.",
+    body: [
+      "Articles repris de la newsletter mensuelle : [à compléter, une actualité = un court article avec visuel].",
+    ],
+    source: 'adapté', audience: 'Tous',
+    schema: ['Event'],
+    related: ['newsletter', 'stages-ados', 'temoignages'],
+  },
+  {
+    id: 'temoignages', slug: 'temoignages', label: 'Témoignages', template: 'text',
+    title: 'Témoignages : interviews vidéo et paroles d\'acteur·rices de la MGI | Paris',
+    description: "Interviews vidéo, témoignages écrits et verbatims d'enseignant·es, de jeunes, d'artistes et de partenaires de la Maison du Geste et de l'Image.",
+    h1: 'Témoignages',
+    lead: "Des enseignant·es, des jeunes, des artistes et des partenaires racontent leur expérience de la MGI.",
+    body: [
+      'Interview vidéo : [à fournir]',
+      'Témoignage écrit : [à compléter]',
+      'Verbatims pour les élu·es et les mécènes (chiffres et paroles) : [à compléter]',
+    ],
+    source: 'à compléter', audience: 'Tous',
+    related: ['realisations', 'ateliers-classe', 'soutenir'],
+  },
+  {
+    id: 'newsletter', slug: 'newsletter', label: 'Newsletter', template: 'newsletter',
+    title: 'Newsletter de la MGI : lettre mensuelle, stages ados, formations | Paris',
+    description: "Recevez les nouvelles de la Maison du Geste et de l'Image : choisissez la lettre mensuelle, les stages ados ou les formations professionnelles.",
+    h1: 'Recevoir la newsletter',
+    lead: "Choisissez ce que vous voulez recevoir, sans créer de compte.",
+    lists: [
+      { id: 'mensuelle', label: 'La lettre mensuelle', sub: "L'actualité de la Maison" },
+      { id: 'stages', label: 'Les stages ados', sub: 'Dates et ouverture des inscriptions' },
+      { id: 'formations', label: 'Les formations', sub: 'Programme et calendrier pour les professionnel·les' },
+    ],
+    source: 'adapté', audience: 'Tous',
+    related: ['actualite', 'stages-ados', 'formations'],
+  },
+  {
+    id: 'soutenir', slug: 'soutenez-nous', label: 'Soutenez-nous', template: 'text',
+    title: 'Soutenir la MGI : faire un don, devenir mécène | Paris',
+    description: "Soutenez les ateliers de pratique artistique de la Maison du Geste et de l'Image : don en ligne, campagnes de dons et mécénat d'entreprise.",
+    h1: 'Soutenez la Maison',
+    lead: "Vos dons permettent à des enfants et des adolescent·es de pratiquer le théâtre, la photo et la vidéo.",
+    body: [
+      "Vision, valeurs, missions et acteur·rices de la MGI : [à compléter].",
+      "Campagnes de dons en cours : [à compléter].",
+      "Mécénat d'entreprise : [à compléter, contact et reçu fiscal].",
+    ],
+    cta: { label: 'Faire un don (HelloAsso)', href: 'https://www.helloasso.com/', note: 'Lien HelloAsso réel : [à compléter]' },
+    source: 'à compléter', audience: 'Particuliers, mécènes',
+    related: ['qui-sommes-nous', 'temoignages', 'contact'],
+  },
+  {
+    id: 'relais-social', slug: 'relais-champ-social', label: 'Relais du champ social', template: 'text',
+    title: 'Ateliers pour les structures du champ social : projets sur mesure | MGI Paris',
+    description: "Projets artistiques sur mesure avec des structures du champ social (éducateur·rices, associations, foyers) : théâtre, vidéo, photo à la MGI, Paris 1er.",
+    h1: 'Ateliers pour les structures du champ social',
+    lead: "Un projet artistique avec votre groupe, construit avec vous et un·e artiste.",
+    body: [
+      "Exemple : « Des cinés, la Vie ! » avec L'Archipel des lucioles (atelier vidéo).",
+      "Fonctionnement, durée et financement : [à compléter].",
+    ],
+    source: 'à compléter', audience: 'Relais du champ social',
+    related: ['realisations', 'formations', 'contact'],
+  },
+  {
+    id: 'entreprises', slug: 'entreprises', label: 'Entreprises', template: 'text',
+    title: 'Team building et location d\'espaces à Paris 1er | MGI',
+    description: "Formules team building créatives et location d'espaces à la Maison du Geste et de l'Image, au cœur de Paris, à deux pas de Châtelet.",
+    h1: 'Entreprises : team building et location d\'espaces',
+    lead: "Un lieu de pratique artistique de 1 200 m² au cœur de Paris, pour vos équipes et vos événements.",
+    body: [
+      "Formules team building (théâtre, vidéo, photo) : [à compléter].",
+      "Location d'espaces : espaces, jauges, équipements, tarifs : [à compléter].",
+    ],
+    source: 'à compléter', audience: 'Entreprises',
+    related: ['accueil-espaces', 'lieu-acces', 'contact'],
+  },
+
   /* ---------- Disciplines (variante B) ---------- */
   ...(['photo', 'video', 'theatre', 'son', 'danse'] as const).map((d): PageDef => {
     const names = { photo: 'Photo', video: 'Vidéo', theatre: 'Théâtre', son: 'Son', danse: 'Danse' } as const;
@@ -447,7 +562,7 @@ const pages: PageDef[] = [
       lead: real ? `Toute l'offre ${names[d].toLowerCase()} de la MGI sur une page, selon votre profil.` : `[Offre ${names[d].toLowerCase()} à confirmer : citée dans le brief, peu visible sur le site 2026-2027.]`,
       source: real ? 'adapté' : 'à compléter', discipline: d,
       schema: ['Course'],
-      cards: real ? [stageId, ...formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)), 'ateliers-classe'] : formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)),
+      cards: real ? [stageId, ...formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)), 'ateliers-classe', 'scolaires'] : formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)),
       related: ['stages-ados', 'formations', 'ecoles', 'contact'],
     };
   }),

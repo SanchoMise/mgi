@@ -1,0 +1,28 @@
+---
+// Newsletter (variante D) : un seul formulaire, trois listes au choix, aucun compte à créer.
+// Maquette : le formulaire n'envoie rien. À brancher sur l'outil d'envoi choisi (décision en attente).
+import PageHero from '../components/PageHero.astro';
+import Related from '../components/Related.astro';
+import { getPage } from '../data/pages';
+interface Props { variant: string; id: string; }
+const { variant, id } = Astro.props;
+const page = getPage(id);
+---
+<PageHero id={id} />
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <form class="nl" action="#" onsubmit="return false">
+      <fieldset>
+        <legend>Je souhaite recevoir</legend>
+        {page.lists?.map((l) => (
+          <label class="nl__opt"><input type="checkbox" name="liste" value={l.id} checked={l.id === 'mensuelle'} /> <span><strong>{l.label}</strong><small>{l.sub}</small></span></label>
+        ))}
+      </fieldset>
+      <label for="nl-mail">Votre adresse e-mail</label>
+      <input id="nl-mail" type="email" autocomplete="email" placeholder="prenom@exemple.fr" />
+      <p><button class="btn" type="submit">Je m'abonne <span class="arrow" aria-hidden="true">→</span></button></p>
+      <p class="note">Maquette : ce formulaire n'envoie rien. L'adresse e-mail est collectée sans création de compte.</p>
+    </form>
+  </div>
+</section>
+<Related variant={variant} ids={page.related} />

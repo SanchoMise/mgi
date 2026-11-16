@@ -1,7 +1,8 @@
 ---
 import Logo from './Logo.astro';
 import Apostrophe from './Apostrophe.astro';
-import { mainNav, pathOf, indexVariant } from '../data/variants';
+import { mainNav, pathOf, indexVariant, getVariant } from '../data/variants';
+import { getPage } from '../data/pages';
 
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
@@ -10,7 +11,9 @@ const idx = indexVariant(variant);
 // L'entrée de menu « courante » = l'ancêtre de niveau 1 de la page affichée.
 let top = idx.get(id);
 while (top && top.depth > 1) top = idx.get(top.parent!);
-const cta = pathOf(variant, 'tarifs-inscription') ?? pathOf(variant, 'stages-ados') ?? pathOf(variant, 'home')!;
+const ctaId = getVariant(variant).cta;
+const cta = ctaId ? pathOf(variant, ctaId)! : pathOf(variant, 'tarifs-inscription') ?? pathOf(variant, 'stages-ados') ?? pathOf(variant, 'home')!;
+const ctaLabel = ctaId ? getPage(ctaId).label : "S'inscrire";
 ---
 <header class="site-header" data-home={id === 'home' ? '' : undefined}>
   <div class="wrap">
@@ -22,7 +25,7 @@ const cta = pathOf(variant, 'tarifs-inscription') ?? pathOf(variant, 'stages-ado
       <ul>
         {nav.map((e) => <li><a href={e.path} aria-current={top?.id === e.id ? 'page' : undefined}>{e.label}</a></li>)}
       </ul>
-      <a class="btn btn--sm" href={cta}>S'inscrire <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--sm" href={cta}>{ctaLabel} <span class="arrow" aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>

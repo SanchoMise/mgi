@@ -14,6 +14,8 @@ const items = [
   { title: '« Étranges créatures » · Haut-Parleurs, 5e édition', public: 'Samedis', disc: '[à compléter]', pid: 'real-etranges' },
   { title: '« Quartier 3 : Destruction totale » · Printemps d\'automne, saison 8', public: 'Ateliers vacances', disc: 'Théâtre', pid: undefined },
 ];
+// Variante D : un exemple scolaire factice, pour montrer le filtre par défaut depuis « Ateliers scolaires ».
+if (variant === 'd') items.push({ title: '[Exemple de réalisation scolaire à compléter]', public: 'Scolaire', disc: 'Théâtre', pid: undefined });
 const publics = [...new Set(items.map((i) => i.public))];
 const discs = [...new Set(items.map((i) => i.disc).filter((d) => !d.startsWith('[')))];
 ---

@@ -11,9 +11,11 @@ interface Props { variant: string; id: string; path: string; }
 const { variant, id, path } = Astro.props;
 const page = getPage(id);
 const depth = clicks(variant, id);
+const seasonId = VARIANTS.find((v) => v.key === variant)?.defaultSeason ?? theme.default;
+const defaultPrimary = theme.seasons.find((x) => x.id === seasonId)!.primary;
 const sourceLabel = { 'réel': 'Texte repris du site actuel', 'adapté': 'Texte adapté du site actuel', 'à compléter': 'Contenu factice / à compléter' }[page.source];
 ---
-<div class="proto" data-proto data-variant={variant} data-path={path}>
+<div class="proto" data-proto data-variant={variant} data-path={path} data-default-primary={defaultPrimary}>
   <div class="proto__in">
     <strong>Prototype MGI</strong>
     <nav class="seg" aria-label="Choisir une arborescence">

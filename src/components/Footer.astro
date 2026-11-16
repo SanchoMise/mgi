@@ -1,11 +1,16 @@
 ---
 import Logo from './Logo.astro';
 import { SITE } from '../data/site';
-import { footerNav, childrenOf } from '../data/variants';
+import { footerNav, childrenOf, getVariant, pathOf } from '../data/variants';
+import { getPage } from '../data/pages';
+import VousEtes from './VousEtes.astro';
 
 interface Props { variant: string; }
 const { variant } = Astro.props;
-const groups = footerNav(variant);
+const v = getVariant(variant);
+// Variante D : colonnes seulement pour les rubriques qui ont des sous-pages, plus une colonne « À découvrir ».
+const groups = footerNav(variant).filter((g) => !v.discover || childrenOf(variant, g.id).length > 0).filter((g) => !v.discover || ['stages-ados', 'formations', 'scolaires', 'maison'].includes(g.id));
+const discover = (v.discover?.ids ?? []).map((id) => ({ id, href: pathOf(variant, id), label: getPage(id).label })).filter((d) => d.href);
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -27,7 +32,14 @@ const groups = footerNav(variant);
           </div>
         );
       })}
+      {discover.length > 0 && (
+        <div>
+          <h2>{v.discover!.title}</h2>
+          <ul>{discover.map((d) => <li><a href={d.href}>{d.label}</a></li>)}</ul>
+        </div>
+      )}
     </nav>
+    <VousEtes variant={variant} size="footer" />
     <div class="footer-bottom">
       <span>© {new Date().getFullYear()} {SITE.name}</span>
       <span>Prototype d'arborescence : non indexé, contenu partiellement factice.</span>

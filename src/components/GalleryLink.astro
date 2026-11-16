@@ -1,0 +1,14 @@
+---
+// Lien vers la galerie des ateliers, déjà filtrée sur le public de la section (ex. : Ateliers scolaires -> « Scolaire »).
+// Le filtre reste modifiable dans la galerie. Défini par nœud dans l'arbre de la variante (galleryFilter).
+import { indexVariant, pathOf } from '../data/variants';
+interface Props { variant: string; id: string; }
+const { variant, id } = Astro.props;
+const filter = indexVariant(variant).get(id)?.node.galleryFilter;
+const gallery = pathOf(variant, 'realisations');
+---
+{filter && gallery && (
+  <p class="gallery-link">
+    <a class="btn btn--ghost" href={`${gallery}?public=${encodeURIComponent(filter)}`}>Voir les réalisations : {filter.toLowerCase()} <span class="arrow" aria-hidden="true">→</span></a>
+  </p>
+)}

@@ -4,10 +4,13 @@ import '../styles/global.css';
 import theme from '../theme/theme.json';
 import { buildPalette, paletteToCss } from '../theme/color.js';
 import { SITE } from '../data/site';
+import { VARIANTS } from '../data/variants';
 
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
-const initial = theme.seasons.find((s) => s.id === theme.default)!;
+interface Props { title: string; description: string; variant?: string; }
+const { title, description, variant } = Astro.props;
+// Chaque variante peut avoir sa saison par défaut (la D évite le beige, voir retours du 13/11).
+const seasonId = VARIANTS.find((v) => v.key === variant)?.defaultSeason ?? theme.default;
+const initial = theme.seasons.find((s) => s.id === seasonId)!;
 const css = paletteToCss(buildPalette(initial.primary));
 ---
 <!doctype html>
