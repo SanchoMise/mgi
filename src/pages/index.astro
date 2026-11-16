@@ -6,14 +6,14 @@ import { VARIANTS } from '../data/variants';
 import { renderTree } from '../lib/tree';
 import theme from '../theme/theme.json';
 ---
-<Base title="Prototype d'arborescence MGI | Guide" description="Prototype non indexé pour comparer quatre arborescences du futur site de la Maison du Geste et de l'Image.">
+<Base title="Prototype d'arborescence MGI | Guide" description="Prototype non indexé pour comparer plusieurs arborescences du futur site de la Maison du Geste et de l'Image.">
   <div data-proto data-variant="a" data-path="/" hidden></div>
   <main id="contenu" class="wrap section">
     <Logo class="" />
     <p class="eyebrow" style="margin-top:2rem">Prototype d'arborescence · non indexé</p>
-    <h1>Quatre façons d'organiser le futur site de la MGI</h1>
-    <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>A / B / C / D</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
-    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> la variante D intègre les retours de la réunion du 13 novembre (menu « Vous êtes ? », Actualité, Témoignages, Newsletter, Soutenez-nous). A, B et C restent consultables à l'identique.</p>
+    <h1>{VARIANTS.length} versions du futur site de la MGI</h1>
+    <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>{VARIANTS.map((v) => v.key.toUpperCase()).join(' / ')}</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
+    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> les variantes D et E intègrent les retours de la réunion du 13 novembre (menu « Vous êtes ? », Actualité, Témoignages, Newsletter, Soutenez-nous). E reprend l'arborescence de D avec un design plus affirmé. A, B et C restent consultables à l'identique.</p>
     <div class="grid grid--3" style="margin-top:1rem">
       {VARIANTS.map((v, n) => (
         <a class={`card card--path is-${n + 1}`} href={`/${v.key}/`}>
