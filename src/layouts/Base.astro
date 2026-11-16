@@ -10,11 +10,12 @@ interface Props { title: string; description: string; variant?: string; }
 const { title, description, variant } = Astro.props;
 // Chaque variante peut avoir sa saison par défaut (la D évite le beige, voir retours du 13/11).
 const seasonId = VARIANTS.find((v) => v.key === variant)?.defaultSeason ?? theme.default;
+const skin = VARIANTS.find((v) => v.key === variant)?.skin;
 const initial = theme.seasons.find((s) => s.id === seasonId)!;
 const css = paletteToCss(buildPalette(initial.primary));
 ---
 <!doctype html>
-<html lang="fr" class="no-js" style={css}>
+<html lang="fr" class={skin ? `no-js skin-${skin}` : 'no-js'} style={css}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

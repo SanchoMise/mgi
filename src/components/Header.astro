@@ -13,6 +13,8 @@ let top = idx.get(id);
 while (top && top.depth > 1) top = idx.get(top.parent!);
 const ctaId = getVariant(variant).cta;
 const cta = ctaId ? pathOf(variant, ctaId)! : pathOf(variant, 'tarifs-inscription') ?? pathOf(variant, 'stages-ados') ?? pathOf(variant, 'home')!;
+const sec = getVariant(variant).secondary;
+const vous = (sec?.items ?? []).map((i) => ({ ...i, href: pathOf(variant, i.id) })).filter((i) => i.href);
 const ctaLabel = ctaId ? getPage(ctaId).label : "S'inscrire";
 ---
 <header class="site-header" data-home={id === 'home' ? '' : undefined}>
@@ -21,9 +23,17 @@ const ctaLabel = ctaId ? getPage(ctaId).label : "S'inscrire";
       <Logo />
     </a>
     <button class="btn btn--ghost btn--sm nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
-    <nav class="nav" id="menu" aria-label="Navigation principale">
+    <nav class={`nav${vous.length ? ' nav--dense' : ''}`} id="menu" aria-label="Navigation principale">
       <ul>
         {nav.map((e) => <li><a href={e.path} aria-current={top?.id === e.id ? 'page' : undefined}>{e.label}</a></li>)}
+        {sec && vous.length > 0 && (
+          <li class="vous-menu">
+            <button class="vous-menu__btn" type="button" aria-expanded="false" aria-controls="vous-panel" data-vous-toggle>{sec.title} <span class="vous-menu__caret" aria-hidden="true">▾</span></button>
+            <ul class="vous-menu__panel" id="vous-panel" hidden>
+              {vous.map((i) => <li><a href={i.href}><strong>{i.label}</strong>{i.sub && <small>{i.sub}</small>}</a></li>)}
+            </ul>
+          </li>
+        )}
       </ul>
       <a class="btn btn--sm" href={cta}>{ctaLabel} <span class="arrow" aria-hidden="true">→</span></a>
     </nav>

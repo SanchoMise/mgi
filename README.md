@@ -2,6 +2,8 @@
 
 Minisite statique (Astro) pour **comparer quatre arborescences** du futur site de la MGI (variantes A, B, C et D), tester un **système de couleurs saisonnier** et collecter les retours du client. Ce n'est **pas** le site final : il est non indexé et une partie du contenu est factice (`[à compléter]`).
 
+La variante **E** reprend l'arborescence de D avec un **design plus affirmé** (aplats de couleur vive, titres géants en capitales, coupes en biais, onglets colorés) inspiré de `_pige/` ; tout l'habillage est scopé sous `.skin-bold` dans `global.css` (A à D ne changent pas).
+
 La variante **D** intègre les retours de la réunion du 13/11 ([`docs/retours-13-11.md`](docs/retours-13-11.md)) ; A, B et C sont conservées à l'identique.
 
 Documents de travail dans [`docs/`](docs/) : `inventaire.md` (+ `.csv`), `arborescences.md`, `questions.md`, `brief-mgi-arborescence.md`.

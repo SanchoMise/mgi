@@ -18,6 +18,7 @@ export interface Variant {
   description: string;
   root: Node;         // la racine est toujours la page « home »
   cta?: string;       // page du bouton d'action de l'en-tête (défaut : inscription / stages)
+  skin?: 'bold';      // habillage graphique : « bold » = aplats, titres géants, coupes en biais (voir global.css, .skin-bold)
   defaultSeason?: string; // saison de theme.json appliquée par défaut dans cette variante
   secondary?: { title: string; items: { id: string; label: string; sub?: string }[] };  // menu « Vous êtes ? »
   discover?: { title: string; ids: string[] };  // colonne supplémentaire du pied de page
@@ -134,6 +135,18 @@ export const VARIANTS: Variant[] = [
     },
   },
 ];
+
+// Variante E : même arborescence que D, habillage plus tranché (inspiré de _pige : aplats de couleur, titres géants, biais).
+const D = VARIANTS.find((v) => v.key === 'd')!;
+VARIANTS.push({
+  ...D,
+  key: 'e',
+  name: 'Variante E',
+  tagline: 'D, design affirmé',
+  description: 'Arborescence de la variante D avec un design plus assumé : aplats de couleur vive, titres géants en capitales, coupes en biais, onglets colorés.',
+  skin: 'bold',
+  defaultSeason: 'mgi-rose',
+});
 
 export const DEFAULT_VARIANT = 'c';
 export const getVariant = (key: string): Variant => {

@@ -18,7 +18,7 @@ import Scolaire from '../templates/Scolaire.astro';
 import Actualite from '../templates/Actualite.astro';
 import Newsletter from '../templates/Newsletter.astro';
 import { getPage, type Template } from '../data/pages';
-import { pathOf } from '../data/variants';
+import { pathOf, indexVariant } from '../data/variants';
 
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
@@ -29,12 +29,20 @@ const map: Record<Template, any> = {
   lieu: Lieu, contact: Contact, realisation: Realisation, gallery: Gallery, discipline: Discipline, scolaire: Scolaire, actualite: Actualite, newsletter: Newsletter,
 };
 const Body = map[page.template];
+// Ton de couleur de la page (design « bold ») : suit la rubrique de premier niveau.
+const idx = indexVariant(variant);
+let top = idx.get(id);
+while (top && top.depth > 1) top = idx.get(top.parent!);
+const tops = (idx.get('home')!.node.children ?? []).map((n) => n.id);
+const tone = id === 'home' ? 0 : (Math.max(0, tops.indexOf(top?.id ?? '')) % 4) + 1;
 ---
 <Base title={page.title} description={page.description} variant={variant}>
   <ProtoBar variant={variant} id={id} path={path} />
   <Header variant={variant} id={id} />
-  {id !== 'home' && <Breadcrumb variant={variant} id={id} />}
-  <main id="contenu" class={id === 'home' ? 'is-home' : undefined}><Body variant={variant} id={id} /></main>
+  <div class="pagetop" data-tone={tone}>
+    {id !== 'home' && <Breadcrumb variant={variant} id={id} />}
+    <main id="contenu" class={id === 'home' ? 'is-home' : undefined}><Body variant={variant} id={id} /></main>
+  </div>
   <Footer variant={variant} />
   <ProtoScript />
 </Base>

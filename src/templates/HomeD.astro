@@ -1,11 +1,10 @@
 ---
 // VARIANTE D : accueil après la réunion du 13/11.
-// Hero, « Vous êtes ? » (taille intermédiaire), trois champs artistiques, actualité la plus proche,
-// témoignages récents, soutien et newsletter. Beaucoup de place pour les images (ici : visuels de remplacement).
+// Hero, agenda (visible dès le début), trois champs artistiques, témoignages récents, soutien et newsletter.
+// « Vous êtes ? » est dans le menu (menu déroulant) et, discret, en pied de page. Beaucoup de place pour les images (ici : visuels de remplacement).
 import Apostrophe from '../components/Apostrophe.astro';
 import Visual from '../components/Visual.astro';
 import Section from '../components/Section.astro';
-import VousEtes from '../components/VousEtes.astro';
 import { getPage, EVENTS } from '../data/pages';
 import { pathOf } from '../data/variants';
 import { SITE } from '../data/site';
@@ -40,7 +39,14 @@ const temoignages = [
   </div>
 </section>
 
-<div class="wrap"><VousEtes variant={variant} size="home" /></div>
+<Section tone="soft" title="À venir" eyebrow="Actualité">
+  <ul class="events">
+    {EVENTS.map((e) => (
+      <li class="event reveal"><p class="event__date">{e.date}</p><p class="event__title">{e.title}</p><span class="chip">{e.tag}</span></li>
+    ))}
+  </ul>
+  <p style="margin-top:1.5rem"><a class="btn btn--ghost" href={pathOf(variant, 'actualite')}>Toute l'actualité <span class="arrow" aria-hidden="true">→</span></a></p>
+</Section>
 
 <div class="marquee-wrap" aria-hidden="true">
   <div class="marquee">
@@ -64,14 +70,6 @@ const temoignages = [
   </ul>
 </Section>
 
-<Section tone="soft" title="À venir" eyebrow="Actualité">
-  <ul class="events">
-    {EVENTS.map((e) => (
-      <li class="event reveal"><p class="event__date">{e.date}</p><p class="event__title">{e.title}</p><span class="chip">{e.tag}</span></li>
-    ))}
-  </ul>
-  <p style="margin-top:1.5rem"><a class="btn btn--ghost" href={pathOf(variant, 'actualite')}>Toute l'actualité <span class="arrow" aria-hidden="true">→</span></a></p>
-</Section>
 
 <Section title="Ils en parlent" eyebrow="Témoignages">
   <div class="grid">

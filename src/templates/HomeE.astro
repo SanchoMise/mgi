@@ -1,0 +1,121 @@
+---
+// VARIANTE E : accueil de la D (mêmes rubriques, même arborescence) avec un design plus affirmé.
+// Aplats de couleur vive, titre géant, coupes en biais, onglets colorés. Voir .skin-bold dans global.css.
+import Apostrophe from '../components/Apostrophe.astro';
+import Visual from '../components/Visual.astro';
+import VousEtes from '../components/VousEtes.astro';
+import { getPage, EVENTS } from '../data/pages';
+import { pathOf } from '../data/variants';
+import { SITE } from '../data/site';
+interface Props { variant: string; id: string; }
+const { variant, id } = Astro.props;
+const page = getPage(id);
+const disciplines = [
+  { id: 'disc-theatre', name: 'Théâtre', tone: 'accent' },
+  { id: 'disc-photo', name: 'Photo', tone: 'primary' },
+  { id: 'disc-video', name: 'Vidéo', tone: 'secondary' },
+] as const;
+const temoignages = [
+  { who: 'Une enseignante', what: 'Interview vidéo [à fournir]', tone: 'secondary' },
+  { who: 'Un·e ado', what: 'Témoignage écrit [à compléter]', tone: 'primary' },
+  { who: 'Un·e artiste intervenant·e', what: 'Interview vidéo [à fournir]', tone: 'accent' },
+] as const;
+---
+<section class="e-hero">
+  <div class="e-hero__media">
+    <Visual tone="accent" ratio="auto" label="Vidéo en boucle ou photo plein cadre [à fournir]" class="e-hero__visual" />
+  </div>
+  <div class="e-hero__panel">
+    <p class="e-sticker reveal">Paris 1er · Châtelet</p>
+    <h1 class="reveal" style="--i:1">{page.h1}</h1>
+    <p class="e-hero__lead reveal" style="--i:2">{page.lead}</p>
+    <p class="e-hero__cta reveal" style="--i:3">
+      <a class="btn" href={pathOf(variant, 'stages-ados')}>Trouver un stage <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href={pathOf(variant, 'formations')}>Formation pro</a>
+    </p>
+  </div>
+  <Apostrophe class="e-hero__apos" />
+</section>
+
+<div class="e-vous"><div class="wrap"><VousEtes variant={variant} size="home" /></div></div>
+
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee__track">
+      {[0, 1, 2].map(() => ['Théâtre', 'Photo', 'Vidéo', 'Son', 'Danse'].map((w) => (<><span>{w}</span><Apostrophe class="marquee__apos" /></>)))}
+    </div>
+  </div>
+</div>
+
+<section class="e-disc" aria-labelledby="e-disc-title">
+  <h2 id="e-disc-title" class="e-disc__title wrap">Choisissez votre <em>champ artistique</em></h2>
+  <ul class="e-disc__grid">
+    {disciplines.map((d, n) => (
+      <li class={`e-disc__item is-${d.tone} reveal`} style={`--i:${n}`}>
+        <a href={pathOf(variant, d.id)}>
+          <span class="e-disc__name">{d.name}</span>
+          <Visual tone="ink" ratio="4 / 3" label={`Photo ${d.name.toLowerCase()} [à fournir]`} />
+          <span class="e-disc__sub">Stages ados · Formation pro · Ateliers scolaires</span>
+          <span class="e-disc__go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section class="e-agenda">
+  <div class="wrap">
+    <p class="e-sticker reveal">Actualité</p>
+    <h2 class="reveal">À venir</h2>
+    <ul class="events">
+      {EVENTS.map((e, n) => (
+        <li class="event reveal" style={`--i:${n}`}><p class="event__date">{e.date}</p><p class="event__title">{e.title}</p><span class="chip">{e.tag}</span></li>
+      ))}
+    </ul>
+    <p style="margin-top:2rem"><a class="btn" href={pathOf(variant, 'actualite')}>Toute l'actualité <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="e-sticker reveal">Témoignages</p>
+    <h2 class="reveal">Ils en parlent</h2>
+    <div class="grid">
+      {temoignages.map((t, n) => (
+        <a class="card reveal" style={`--i:${n}`} href={pathOf(variant, 'temoignages')}>
+          <Visual tone={t.tone} ratio="16 / 10" label={t.what} />
+          <h3>{t.who}</h3>
+          <span class="go">Voir les témoignages <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="e-support">
+  <div class="wrap two">
+    <div>
+      <h2>Soutenez la Maison</h2>
+      <p class="lead">Un don permet à des enfants et des adolescent·es de pratiquer le théâtre, la photo et la vidéo.</p>
+      <p><a class="btn" href={pathOf(variant, 'soutenir')}>Soutenez-nous <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <h2>Restez informé·e</h2>
+      <p class="lead">La lettre mensuelle, les stages ados ou les formations : vous choisissez.</p>
+      <p><a class="btn" href={pathOf(variant, 'newsletter')}>Je m'abonne <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two">
+    <div>
+      <p class="e-sticker reveal">Lieu et accès</p>
+      <h2 class="reveal">Un lieu au cœur de Paris</h2>
+      <p class="lead">1 200 m² dédiés à la pratique : studio théâtre, labo photo, espaces multimédia, cabine d'enregistrement.</p>
+      <address style="font-style:normal">{SITE.streetAddress}, {SITE.postalCode} {SITE.city} · Métro Châtelet<br /><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></address>
+      <p style="margin-top:1.25rem; display:flex; gap:.6rem; flex-wrap:wrap"><a class="btn btn--ghost" href={pathOf(variant, 'lieu-acces')}>Lieu et accès</a> <a class="btn btn--ghost" href={pathOf(variant, 'contact')}>Contact</a></p>
+    </div>
+    <Visual tone="secondary" ratio="16 / 10" label="Photo du lieu [à fournir]" />
+  </div>
+</section>

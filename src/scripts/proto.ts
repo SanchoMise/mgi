@@ -121,6 +121,7 @@ export function initProto() {
 
 }
 
+let vousOutside: ((e: Event) => void) | null = null;
 let tiltHandler: (() => void) | null = null;
 let headerHandler: (() => void) | null = null;
 
@@ -132,6 +133,21 @@ function initPage() {
     const open = menu!.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
   });
+
+  /* ---- menu « Vous êtes ? » : s'ouvre au clic, se ferme au clic ailleurs ou avec Échap ---- */
+  const vBtn = document.querySelector<HTMLButtonElement>('[data-vous-toggle]');
+  const vPanel = document.getElementById('vous-panel');
+  if (vousOutside) { document.removeEventListener('click', vousOutside); document.removeEventListener('keydown', vousOutside); vousOutside = null; }
+  if (vBtn && vPanel) {
+    const setOpen = (open: boolean) => { vPanel.hidden = !open; vBtn.setAttribute('aria-expanded', String(open)); };
+    vBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(vPanel.hidden); });
+    vousOutside = (e: Event) => {
+      if (e.type === 'keydown') { if ((e as KeyboardEvent).key === 'Escape') { setOpen(false); vBtn.focus(); } return; }
+      if (!vPanel.hidden && !vPanel.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('click', vousOutside);
+    document.addEventListener('keydown', vousOutside);
+  }
 
   /* ---- galerie : filtres (sans JS, tout reste visible) ---- */
   const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');

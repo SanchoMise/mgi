@@ -1,6 +1,6 @@
 ---
-// Menu secondaire « Vous êtes ? » (variante D). Vrais liens <a>, sans JavaScript, sans choix mémorisé.
-// size="home" : puces de taille moyenne sous le bandeau d'accueil ; size="footer" : discret, dans le pied de page.
+// « Vous êtes ? » (variante D) en liste de vrais liens <a>. Dans l'en-tête c'est un menu déroulant (Header.astro) ;
+// ici : version discrète du pied de page (size="footer"), ou puces (size="home", plus utilisée sur l'accueil).
 import { getVariant, pathOf } from '../data/variants';
 interface Props { variant: string; size?: 'home' | 'footer'; }
 const { variant, size = 'home' } = Astro.props;
