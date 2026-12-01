@@ -1,8 +1,8 @@
 /* ============================================================================================
-   MAQUETTE « C bis » : arborescence sans design (réunion du 10/12).
+   MAQUETTE « C bis » : arborescence sans design (réunion du 10/12). Logo et typographie MGI conservés.
    Tout est scopé sous .skin-wire : les autres variantes ne sont pas touchées.
-   Principe : on neutralise le design en réécrivant les jetons (gris, police système, angles droits)
-   et en masquant ce qui relève de l'identité (logo, apostrophe, bandeau, animations, images).
+   Principe : on neutralise le design en réécrivant les jetons de couleur (gris) et de forme (angles droits)
+   et en masquant le décor (apostrophes, bandeau, animations, images).
    Les couleurs sont forcées (!important) pour ignorer la saison choisie dans le navigateur.
    ============================================================================================ */
 .skin-wire {
@@ -13,24 +13,15 @@
   --color-bg: #fff !important; --color-surface: #f4f4f4 !important; --color-surface-2: #e9e9e9 !important; --color-border: #c9c9c9 !important;
   --color-text: #1a1a1a !important; --color-text-muted: #595959 !important;
   --color-ink: #2b2b2b !important; --color-on-ink: #f5f5f5 !important; --color-ink-accent: #d4d4d4 !important;
-  --font-display: Helvetica, Arial, 'Segoe UI', sans-serif; --font-body: Helvetica, Arial, 'Segoe UI', sans-serif;
   --radius: 0; --radius-sm: 0; --shadow: none; --theme-speed: 0s;
 }
-.skin-wire body { font-family: var(--font-body); }
-.skin-wire h1, .skin-wire h2, .skin-wire h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 
 /* Pas d'animation, pas de transition : on lit la structure, pas l'effet */
 .skin-wire *, .skin-wire *::before, .skin-wire *::after { transition: none !important; animation: none !important; }
 .skin-wire .reveal { opacity: 1 !important; transform: none !important; }
 
-/* Identité masquée : logo remplacé par une étiquette, apostrophes et bandeau retirés */
-.skin-wire .brand .logo { display: none; }
-.skin-wire .brand::before { content: 'Logo MGI'; display: inline-flex; align-items: center; height: 2.6rem; padding: 0 1rem; border: 2px dashed var(--color-text); font: 700 .95rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
-.skin-wire .site-header[data-home]:not(.is-scrolled) { background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
-.skin-wire main.is-home { padding-top: 0; }
+/* Identité : le logo et la typographie MGI sont conservés (le logo prend le gris du texte). On retire seulement les éléments décoratifs : apostrophes en filigrane et bandeau. */
 .skin-wire .apostrophe, .skin-wire .marquee-wrap { display: none !important; }
-.skin-wire .site-footer .logo { display: none; }
-.skin-wire .site-footer .footer-top::before { content: 'Logo MGI'; display: inline-flex; padding: .6rem 1rem; border: 2px dashed currentColor; font: 700 .9rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
 
 /* Images : cases grises barrées, étiquetées ; le contenu final est à fournir */
 .skin-wire .visual { background-color: var(--color-surface-2) !important; color: var(--color-text) !important; border: 1px solid var(--color-border);
