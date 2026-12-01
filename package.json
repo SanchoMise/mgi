@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:typo": "node scripts/check-typo.mjs"
   },
   "dependencies": {
     "@vercel/functions": "^3.9.11",

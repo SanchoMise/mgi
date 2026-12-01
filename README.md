@@ -32,6 +32,10 @@ src/theme/             Couleurs : theme.json (saisons) + color.js (calcul)
 src/components/        Header, Footer, Fil d'Ariane, barre de prototype, logo…
 ```
 
+## Typographie française
+
+Les espaces insécables sont ajoutées automatiquement dans le HTML de chaque page (build et serveur de dev) par [`src/middleware.ts`](src/middleware.ts) et [`src/lib/typo-fr.js`](src/lib/typo-fr.js) : espace insécable avant `:` et `»`, après `«` ; espace fine insécable avant `;`, `!` et `?`. Seuls le texte visible et les attributs `title`, `alt`, `aria-label`, `placeholder` et la meta description sont touchés (jamais le code, les scripts, les styles ni les liens). On peut donc écrire les contenus avec des espaces ordinaires. `npm run check:typo` vérifie le résultat dans `dist/`. Pour WordPress, reproduire la même règle (filtre `the_content` ou thème) : les deux polices du site contiennent les glyphes U+00A0 et U+202F.
+
 ## Ajouter une variante
 
 1. Dans `src/data/variants.ts`, ajouter un objet au tableau `ALL` (`VARIANTS`, utilisé par le site, en est la version filtrée) : `key` (préfixe d'URL, ex. `d`), `name`, `tagline`, `description`, `root` (l'arbre).
