@@ -22,6 +22,12 @@ export interface Variant {
   defaultSeason?: string; // saison de theme.json appliquée par défaut dans cette variante
   secondary?: { title: string; items: { id: string; label: string; sub?: string }[] };  // menu « Vous êtes ? »
   discover?: { title: string; ids: string[] };  // colonne supplémentaire du pied de page
+  short?: string;       // libellé court du sélecteur (défaut : la clé en majuscules)
+  wire?: boolean;       // maquette sans design (gris, sans images, sans animations) : voir wire.css
+  noCta?: boolean;      // pas de bouton d'action dans l'en-tête
+  footerNewsletter?: boolean; // mini-formulaire newsletter en pied de page
+  annotations?: boolean;      // encarts « retour de la réunion » en haut de chaque page (retours.ts)
+  options?: boolean;          // panneau « Options » : réponses alternatives à comparer en direct
 }
 
 const f = (slug: string): Node => ({ id: `formation-${slug}` });
@@ -32,7 +38,7 @@ const maison: Node = {
   children: [{ id: 'qui-sommes-nous' }, { id: 'equipe' }, { id: 'partenaires' }, { id: 'presse' }, { id: 'lieu-acces' }, { id: 'contact' }],
 };
 
-export const VARIANTS: Variant[] = [
+const ALL: Variant[] = [
   {
     key: 'a',
     name: 'Variante A',
@@ -137,8 +143,8 @@ export const VARIANTS: Variant[] = [
 ];
 
 // Variante E : même arborescence que D, habillage plus tranché (inspiré de _pige : aplats de couleur, titres géants, biais).
-const D = VARIANTS.find((v) => v.key === 'd')!;
-VARIANTS.push({
+const D = ALL.find((v) => v.key === 'd')!;
+ALL.push({
   ...D,
   key: 'e',
   name: 'Variante E',
@@ -147,6 +153,35 @@ VARIANTS.push({
   skin: 'bold',
   defaultSeason: 'mgi-rose',
 });
+
+// ---------------------------------------------------------------------------------------------
+// Variante C bis : C mise à jour avec les retours de la réunion du 13/11 (CR du 30/11), en MAQUETTE sans design.
+// Même arborescence que D, mais menu principal exactement celui du compte rendu (6 entrées, sans « S'inscrire »).
+const cbisRoot: Node = structuredClone(D.root);
+const soutenir = cbisRoot.children!.find((n) => n.id === 'soutenir');
+if (soutenir) delete soutenir.nav;
+ALL.splice(ALL.findIndex((v) => v.key === 'c') + 1, 0, {
+  ...D,
+  key: 'cbis',
+  short: 'C bis',
+  name: 'Variante C bis',
+  tagline: 'C mise à jour (maquette)',
+  description: "C mise à jour avec les retours de la réunion du 13/11 : menu principal acté, « Vous êtes ? », Actualité et Témoignages sur l'accueil, page Ateliers scolaires, Newsletter et Soutenez-nous. Maquette neutre, sans design.",
+  root: cbisRoot,
+  skin: undefined,
+  defaultSeason: undefined,
+  cta: undefined,
+  noCta: true,
+  wire: true,
+  footerNewsletter: true,
+  annotations: true,
+  options: true,
+});
+
+// Variantes retirées du site (réunion du 10/12 : on ne montre pas le design). Les fichiers sont conservés : pour les remettre,
+// il suffit de les enlever de cette liste.
+export const ARCHIVED_KEYS = ['d', 'e'];
+export const VARIANTS: Variant[] = ALL.filter((v) => !ARCHIVED_KEYS.includes(v.key));
 
 export const DEFAULT_VARIANT = 'c';
 export const getVariant = (key: string): Variant => {

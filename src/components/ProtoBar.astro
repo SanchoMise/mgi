@@ -13,6 +13,7 @@ const page = getPage(id);
 const depth = clicks(variant, id);
 const seasonId = VARIANTS.find((v) => v.key === variant)?.defaultSeason ?? theme.default;
 const defaultPrimary = theme.seasons.find((x) => x.id === seasonId)!.primary;
+const hasOptions = !!VARIANTS.find((v) => v.key === variant)?.options;
 const sourceLabel = { 'réel': 'Texte repris du site actuel', 'adapté': 'Texte adapté du site actuel', 'à compléter': 'Contenu factice / à compléter' }[page.source];
 ---
 <div class="proto" data-proto data-variant={variant} data-path={path} data-default-primary={defaultPrimary}>
@@ -21,12 +22,13 @@ const sourceLabel = { 'réel': 'Texte repris du site actuel', 'adapté': 'Texte 
     <nav class="seg" aria-label="Choisir une arborescence">
       {VARIANTS.map((v) => (
         <a href={equivalentPath(v.key, id)} aria-current={v.key === variant ? 'true' : undefined} title={`${v.name} : ${v.tagline}`} data-astro-prefetch="false">
-          {v.key.toUpperCase()} <span class="sr-only">{v.tagline}</span>
+          {v.short ?? v.key.toUpperCase()} <span class="sr-only">{v.tagline}</span>
         </a>
       ))}
     </nav>
     <span class="muted-proto">{VARIANTS.find((v) => v.key === variant)!.tagline}</span>
     <span class="proto__sp"></span>
+    {hasOptions && <button class="proto__btn proto__btn--hl" type="button" aria-expanded="false" aria-controls="panel-options" data-panel="options">Options à trancher</button>}
     <button class="proto__btn" type="button" aria-expanded="false" aria-controls="panel-plan" data-panel="plan">Plan du site</button>
     <button class="proto__btn" type="button" aria-expanded="false" aria-controls="panel-couleurs" data-panel="couleurs">Couleurs</button>
     <button class="proto__btn" type="button" aria-expanded="false" aria-controls="panel-seo" data-panel="seo">Infos SEO</button>
@@ -34,9 +36,37 @@ const sourceLabel = { 'réel': 'Texte repris du site actuel', 'adapté': 'Texte 
     <a class="proto__btn" href="/" style="text-decoration:none">Guide</a>
   </div>
 
+  {hasOptions && (
+    <section class="panel" id="panel-options" hidden aria-label="Options à comparer en direct">
+      <div class="panel__in cols">
+        <fieldset class="opt">
+          <legend>« Vous êtes ? »</legend>
+          <label><input type="radio" name="opt-vous" value="menu" data-opt="vous" checked /> Menu déroulant dans l'en-tête</label>
+          <label><input type="radio" name="opt-vous" value="footer" data-opt="vous" /> Pied de page, discret</label>
+          <label><input type="radio" name="opt-vous" value="accueil" data-opt="vous" /> Accueil, en grand</label>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Actualité</legend>
+          <label><input type="radio" name="opt-actu" value="accueil" data-opt="actu" checked /> Bloc « À venir » sur l'accueil</label>
+          <label><input type="radio" name="opt-actu" value="ressources" data-opt="actu" /> Seulement dans Ressources</label>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Témoignages</legend>
+          <label><input type="radio" name="opt-temo" value="accueil" data-opt="temo" checked /> Les plus récents sur l'accueil</label>
+          <label><input type="radio" name="opt-temo" value="page" data-opt="temo" /> Page Témoignages seulement</label>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Lecture</legend>
+          <label><input type="checkbox" data-opt-annot checked /> Afficher les encarts « retours du 13/11 »</label>
+          <p><button type="button" class="sec" data-opt-reset>Revenir aux choix par défaut</button></p>
+        </fieldset>
+      </div>
+    </section>
+  )}
+
   <section class="panel" id="panel-plan" hidden aria-label="Plan du site de cette variante">
     <div class="panel__in">
-      <h2>Arborescence de la variante {variant.toUpperCase()} : {VARIANTS.find((v) => v.key === variant)!.tagline}</h2>
+      <h2>Arborescence de la variante {(VARIANTS.find((v) => v.key === variant)!.short ?? variant.toUpperCase())} : {VARIANTS.find((v) => v.key === variant)!.tagline}</h2>
       <div class="cols" style="columns:16rem;display:block"><Fragment set:html={renderTree(variant, { collapse: ['formations'] })} /></div>
     </div>
   </section>

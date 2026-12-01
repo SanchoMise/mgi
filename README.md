@@ -34,9 +34,11 @@ src/components/        Header, Footer, Fil d'Ariane, barre de prototype, logo…
 
 ## Ajouter une variante
 
-1. Dans `src/data/variants.ts`, ajouter un objet à `VARIANTS` : `key` (préfixe d'URL, ex. `d`), `name`, `tagline`, `description`, `root` (l'arbre).
+1. Dans `src/data/variants.ts`, ajouter un objet au tableau `ALL` (`VARIANTS`, utilisé par le site, en est la version filtrée) : `key` (préfixe d'URL, ex. `d`), `name`, `tagline`, `description`, `root` (l'arbre).
 2. Chaque nœud : `{ id, slug?, label?, nav?, children? }`. `id` = une page de `pages.ts`. `slug` et `label` surchargent ceux de la page pour cette variante. `nav: false` retire du menu principal.
 3. C'est tout : routes, menu, fil d'Ariane, pied de page, sélecteur A/B/C et passage à la « page équivalente » sont générés. Le build échoue si une URL ou une page est en double.
+
+**Retirer une variante du site** sans supprimer ses fichiers : ajouter sa clé à `ARCHIVED_KEYS` (`variants.ts`). Elle n'est plus générée ni listée dans le Guide ; la retirer de la liste la remet. D, E, E1, E2 et E3 sont archivées depuis le 01/12/2026 (réunion du 10/12 : on ne montre pas le design).
 
 Ajouter une page : un objet dans `pages.ts` (template, title, description, h1 uniques), puis la placer dans les arbres.
 
@@ -112,3 +114,11 @@ Bouton « Retours » : un commentaire par page (et par variante), stocké dans `
 4. Ouvrir le site : le navigateur demande un identifiant (n'importe lequel) et le mot de passe.
 
 Changer le mot de passe : modifier la valeur, puis Redeploy. Supprimer la protection : supprimer la variable, puis Redeploy.
+
+## Variante C bis : maquette sans design (réunion du 10/12)
+
+C mise à jour avec les retours de la réunion du 13/11 (compte rendu du 30/11). Même arborescence que D, menu principal exactement celui du compte rendu (Stages ados · Formation pro · Ateliers scolaires · La Maison · Newsletter · Soutenez-nous). L'habillage est neutralisé par [`src/styles/wire.css`](src/styles/wire.css), scopé sous `.skin-wire` (gris forcé en `!important`, police système, angles droits, logo remplacé par une étiquette, pas de bandeau, d'apostrophe ni d'animation, images en cases barrées).
+
+- **Retours** : [`src/data/retours.ts`](src/data/retours.ts) est la source unique des retours de l'équipe (statut : appliqué, option, à trancher, hors maquette). Elle alimente les encarts jaunes « Retours du 13/11 sur cette page » et le tableau du Guide. Les encarts se masquent depuis le panneau « Options à trancher ».
+- **Options à trancher** (panneau de la barre noire, choix mémorisé dans le navigateur) : « Vous êtes ? » en menu, en pied de page ou en grand sur l'accueil ; Actualité et Témoignages sur l'accueil ou non. Implémentées en CSS (attributs `data-opt-*` sur `<html>`, blocs repérés par `data-blk`), donc sans JavaScript lourd.
+- **À valider** : la phrase d'accroche du mini-formulaire newsletter du pied de page (`[phrase d'accroche à valider]`), la note d'intention de la page Ateliers scolaires, les exemples par niveau.

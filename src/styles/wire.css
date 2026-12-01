@@ -1,0 +1,100 @@
+/* ============================================================================================
+   MAQUETTE « C bis » : arborescence sans design (réunion du 10/12).
+   Tout est scopé sous .skin-wire : les autres variantes ne sont pas touchées.
+   Principe : on neutralise le design en réécrivant les jetons (gris, police système, angles droits)
+   et en masquant ce qui relève de l'identité (logo, apostrophe, bandeau, animations, images).
+   Les couleurs sont forcées (!important) pour ignorer la saison choisie dans le navigateur.
+   ============================================================================================ */
+.skin-wire {
+  --color-primary: #333 !important; --color-on-primary: #fff !important; --color-primary-hover: #000 !important;
+  --color-primary-ink: #1f1f1f !important; --color-primary-soft: #f1f1f1 !important; --color-primary-tint: #e3e3e3 !important;
+  --color-secondary: #6a6a6a !important; --color-secondary-ink: #4a4a4a !important; --color-on-secondary: #fff !important;
+  --color-accent: #a0a0a0 !important; --color-on-accent: #000 !important;
+  --color-bg: #fff !important; --color-surface: #f4f4f4 !important; --color-surface-2: #e9e9e9 !important; --color-border: #c9c9c9 !important;
+  --color-text: #1a1a1a !important; --color-text-muted: #595959 !important;
+  --color-ink: #2b2b2b !important; --color-on-ink: #f5f5f5 !important; --color-ink-accent: #d4d4d4 !important;
+  --font-display: Helvetica, Arial, 'Segoe UI', sans-serif; --font-body: Helvetica, Arial, 'Segoe UI', sans-serif;
+  --radius: 0; --radius-sm: 0; --shadow: none; --theme-speed: 0s;
+}
+.skin-wire body { font-family: var(--font-body); }
+.skin-wire h1, .skin-wire h2, .skin-wire h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+
+/* Pas d'animation, pas de transition : on lit la structure, pas l'effet */
+.skin-wire *, .skin-wire *::before, .skin-wire *::after { transition: none !important; animation: none !important; }
+.skin-wire .reveal { opacity: 1 !important; transform: none !important; }
+
+/* Identité masquée : logo remplacé par une étiquette, apostrophes et bandeau retirés */
+.skin-wire .brand .logo { display: none; }
+.skin-wire .brand::before { content: 'Logo MGI'; display: inline-flex; align-items: center; height: 2.6rem; padding: 0 1rem; border: 2px dashed var(--color-text); font: 700 .95rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.skin-wire .site-header[data-home]:not(.is-scrolled) { background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+.skin-wire main.is-home { padding-top: 0; }
+.skin-wire .apostrophe, .skin-wire .marquee-wrap { display: none !important; }
+.skin-wire .site-footer .logo { display: none; }
+.skin-wire .site-footer .footer-top::before { content: 'Logo MGI'; display: inline-flex; padding: .6rem 1rem; border: 2px dashed currentColor; font: 700 .9rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+/* Images : cases grises barrées, étiquetées ; le contenu final est à fournir */
+.skin-wire .visual { background-color: var(--color-surface-2) !important; color: var(--color-text) !important; border: 1px solid var(--color-border);
+  background-image: linear-gradient(to top right, transparent calc(50% - 1px), var(--color-border), transparent calc(50% + 1px)), linear-gradient(to top left, transparent calc(50% - 1px), var(--color-border), transparent calc(50% + 1px)) !important; }
+.skin-wire .visual figcaption { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0; }
+
+/* Composants : angles droits, contours francs, pas d'ombre */
+.skin-wire .btn { border-radius: 0; border-width: 2px; }
+.skin-wire .btn--ghost { color: var(--color-text); }
+.skin-wire .chip, .skin-wire .related-band a, .skin-wire .filters button { border-radius: 0; }
+.skin-wire .card, .skin-wire .session, .skin-wire .tile, .skin-wire .event { border-radius: 0; box-shadow: none; }
+.skin-wire .band--primary { background: var(--color-surface-2); color: var(--color-text); }
+.skin-wire .band--primary a:not(.btn) { color: var(--color-text); }
+.skin-wire .band--ink .btn--ghost, .skin-wire .section.band--ink .btn--ghost { color: var(--color-on-ink); border-color: var(--color-on-ink); }
+.skin-wire .tbd { background: #fff6bf; color: #1a1a1a; outline: 1px solid #d8c35a; }
+
+/* Menu : lien courant souligné plutôt que rempli */
+.skin-wire .nav a:not(.btn) { border-radius: 0; }
+.skin-wire .nav a[aria-current] { background: transparent; color: var(--color-text); box-shadow: inset 0 -3px 0 var(--color-text); }
+.skin-wire .vous-menu__panel { border-radius: 0; }
+
+/* Barre de prototype : les couleurs de saison n'ont pas de sens ici */
+.skin-wire [data-panel='couleurs'], .skin-wire #panel-couleurs { display: none !important; }
+.skin-wire .proto__btn--hl { background: #fff6bf; color: #1a1a1a; }
+.skin-wire .proto__btn--hl[aria-expanded='true'] { background: #f3f3f5; }
+
+/* ---- Options à trancher (panneau « Options ») ---- */
+/* « Vous êtes ? » : menu par défaut ; pied de page ; ou en grand sur l'accueil */
+.skin-wire[data-opt-vous='footer'] .vous-menu, .skin-wire[data-opt-vous='accueil'] .vous-menu { display: none; }
+.skin-wire:not([data-opt-vous='footer']) .site-footer .vous { display: none; }
+.skin-wire:not([data-opt-vous='accueil']) [data-blk='vous-accueil'] { display: none; }
+/* Actualité / Témoignages sur l'accueil */
+.skin-wire[data-opt-actu='ressources'] [data-blk='actu'] { display: none; }
+.skin-wire[data-opt-temo='page'] [data-blk='temo'] { display: none; }
+/* Encarts d'annotation */
+.skin-wire[data-opt-annot='off'] .annot { display: none; }
+
+/* ---- Encarts « retours du 13/11 » ---- */
+.annot { margin: 1rem auto 0; width: min(100% - 2 * var(--gutter), var(--maxw)); background: #fff6bf; color: #1a1a1a; border: 1px solid #d8c35a; padding: .75rem 1rem; font: 400 .9rem/1.45 Helvetica, Arial, sans-serif; }
+.annot summary { cursor: pointer; list-style: none; }
+.annot summary::-webkit-details-marker { display: none; }
+.annot summary::before { content: '▸ '; }
+.annot[open] summary::before { content: '▾ '; }
+.annot[open] .annot__title { margin-bottom: .6rem; }
+.annot__title { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
+.annot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.annot__item { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; align-items: start; }
+.annot__tag { font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; background: #1a1a1a; color: #fff6bf; padding: .15rem .45rem; text-align: center; }
+.annot__item--option .annot__tag { background: #fff; color: #1a1a1a; outline: 2px solid #1a1a1a; }
+.annot__item--a-trancher .annot__tag { background: #fff; color: #1a1a1a; outline: 2px dashed #1a1a1a; }
+.annot__item--hors-maquette .annot__tag { background: #d7d7d7; color: #1a1a1a; }
+@media (max-width: 40rem) { .annot__item { grid-template-columns: 1fr; gap: .2rem; } .annot__tag { justify-self: start; } }
+
+/* ---- Panneau d'options (barre de prototype) ---- */
+.opt { border: 1px solid #55555e; padding: .6rem .9rem .8rem; margin: 0; min-width: 0; }
+.opt legend { font-weight: 700; padding-inline: .4rem; }
+.opt label { display: block; margin: .3rem 0; cursor: pointer; }
+.opt input { margin-right: .4rem; accent-color: #fff; }
+
+/* ---- Mini-formulaire newsletter du pied de page (neutre : réutilisable dans toute variante) ---- */
+.foot-nl { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding-block: 1.1rem; border-top: 1px solid color-mix(in oklch, var(--color-on-ink) 25%, transparent); }
+.foot-nl__hook { margin: 0; flex: 1 1 16rem; font-size: .95rem; }
+.foot-nl input { flex: 1 1 14rem; max-width: 22rem; padding: .6rem .8rem; border: 2px solid var(--color-on-ink); background: transparent; color: var(--color-on-ink); font: inherit; border-radius: 0; }
+.foot-nl input::placeholder { color: color-mix(in oklch, var(--color-on-ink) 70%, transparent); }
+.foot-nl .btn { background: var(--color-on-ink); color: var(--color-ink); border-color: var(--color-on-ink); }
+.foot-nl .btn:hover { background: transparent; color: var(--color-on-ink); }
+.foot-nl__more { color: var(--color-on-ink); font-size: .9rem; }

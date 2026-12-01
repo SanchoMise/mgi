@@ -61,6 +61,25 @@ export function initProto() {
     });
   });
 
+  /* ---- options à trancher (maquette C bis) : stockées dans le navigateur, appliquées en attributs sur <html> ---- */
+  const LS_OPTS = 'mgi-opts';
+  const readOpts = (): Record<string, string> => { try { return JSON.parse(store.get(LS_OPTS) || '{}'); } catch { return {}; } };
+  const applyOpts = (o: Record<string, string>) => {
+    for (const k of ['vous', 'actu', 'temo', 'annot']) { if (o[k]) document.documentElement.setAttribute('data-opt-' + k, o[k]); else document.documentElement.removeAttribute('data-opt-' + k); }
+  };
+  const optInputs = root.querySelectorAll<HTMLInputElement>('[data-opt]');
+  if (optInputs.length) {
+    const saved = readOpts(); applyOpts(saved);
+    optInputs.forEach((i) => { i.checked = (saved[i.dataset.opt!] ?? (i.defaultChecked ? i.value : '')) === i.value; });
+    optInputs.forEach((i) => i.addEventListener('change', () => { const o = readOpts(); o[i.dataset.opt!] = i.value; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); }));
+    const annot = root.querySelector<HTMLInputElement>('[data-opt-annot]');
+    if (annot) {
+      annot.checked = saved.annot !== 'off';
+      annot.addEventListener('change', () => { const o = readOpts(); o.annot = annot.checked ? 'on' : 'off'; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); });
+    }
+    root.querySelector('[data-opt-reset]')?.addEventListener('click', () => { store.del(LS_OPTS); applyOpts({}); optInputs.forEach((i) => { i.checked = i.defaultChecked; }); if (annot) annot.checked = true; });
+  }
+
   /* ---- couleurs ---- */
   const pick = root.querySelector<HTMLInputElement>('[data-pick]')!;
   const hexInput = root.querySelector<HTMLInputElement>('[data-hex]')!;
@@ -206,6 +225,7 @@ function initPage() {
 
 // Après une navigation (View Transitions), la couleur choisie est réappliquée.
 document.addEventListener('astro:after-swap', () => {
+  try { const o = JSON.parse(store.get('mgi-opts') || '{}'); for (const k in o) document.documentElement.setAttribute('data-opt-' + k, o[k]); } catch { /* idem */ }
   const css = store.get(LS_THEME);
   if (css) document.documentElement.style.cssText = css;
   document.documentElement.classList.remove('no-js');

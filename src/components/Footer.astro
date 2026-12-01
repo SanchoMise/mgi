@@ -39,6 +39,15 @@ const discover = (v.discover?.ids ?? []).map((id) => ({ id, href: pathOf(variant
         </div>
       )}
     </nav>
+    {v.footerNewsletter && (
+      <form class="foot-nl" action="#" onsubmit="return false" aria-label="Inscription à la newsletter">
+        <p class="foot-nl__hook"><strong>Newsletter</strong><br /><span class="tbd">[phrase d'accroche à valider]</span></p>
+        <label class="sr-only" for="foot-nl-mail">Votre adresse e-mail</label>
+        <input id="foot-nl-mail" type="email" autocomplete="email" placeholder="Votre adresse e-mail" />
+        <button class="btn btn--sm" type="submit">Je m'abonne</button>
+        <a class="foot-nl__more" href={pathOf(variant, 'newsletter')}>Choisir mes listes</a>
+      </form>
+    )}
     <VousEtes variant={variant} size="footer" />
     <div class="footer-bottom">
       <span>© {new Date().getFullYear()} {SITE.name}</span>

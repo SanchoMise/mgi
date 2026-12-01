@@ -5,6 +5,7 @@ import ProtoScript from '../components/ProtoScript.astro';
 import Header from '../components/Header.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import Footer from '../components/Footer.astro';
+import Annotations from '../components/Annotations.astro';
 import Home from '../templates/Home.astro';
 import Hub from '../templates/Hub.astro';
 import Offer from '../templates/Offer.astro';
@@ -18,7 +19,7 @@ import Scolaire from '../templates/Scolaire.astro';
 import Actualite from '../templates/Actualite.astro';
 import Newsletter from '../templates/Newsletter.astro';
 import { getPage, type Template } from '../data/pages';
-import { pathOf, indexVariant } from '../data/variants';
+import { pathOf, indexVariant, getVariant } from '../data/variants';
 
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
@@ -41,7 +42,7 @@ const tone = id === 'home' ? 0 : (Math.max(0, tops.indexOf(top?.id ?? '')) % 4) 
   <Header variant={variant} id={id} />
   <div class="pagetop" data-tone={tone}>
     {id !== 'home' && <Breadcrumb variant={variant} id={id} />}
-    <main id="contenu" class={id === 'home' ? 'is-home' : undefined}><Body variant={variant} id={id} /></main>
+    <main id="contenu" class={id === 'home' ? 'is-home' : undefined}>{getVariant(variant).annotations && <Annotations id={id} />}<Body variant={variant} id={id} /></main>
   </div>
   <Footer variant={variant} />
   <ProtoScript />

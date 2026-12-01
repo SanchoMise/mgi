@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
+import '../styles/wire.css';
 import theme from '../theme/theme.json';
 import { buildPalette, paletteToCss } from '../theme/color.js';
 import { SITE } from '../data/site';
@@ -13,9 +14,11 @@ const seasonId = VARIANTS.find((v) => v.key === variant)?.defaultSeason ?? theme
 const skin = VARIANTS.find((v) => v.key === variant)?.skin;
 const initial = theme.seasons.find((s) => s.id === seasonId)!;
 const css = paletteToCss(buildPalette(initial.primary));
+const wire = VARIANTS.find((v) => v.key === variant)?.wire;
+const htmlClass = [skin ? `no-js skin-${skin}` : 'no-js', wire ? 'skin-wire' : ''].filter(Boolean).join(' ');
 ---
 <!doctype html>
-<html lang="fr" class={skin ? `no-js skin-${skin}` : 'no-js'} style={css}>
+<html lang="fr" class={htmlClass} style={css}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,6 +36,10 @@ const css = paletteToCss(buildPalette(initial.primary));
       try {
         var t = localStorage.getItem('mgi-theme-css');
         if (t) document.documentElement.style.cssText = t;
+      } catch (e) {}
+      try {
+        var o = JSON.parse(localStorage.getItem('mgi-opts') || '{}');
+        for (var k in o) document.documentElement.setAttribute('data-opt-' + k, o[k]);
       } catch (e) {}
     </script>
     <ClientRouter />

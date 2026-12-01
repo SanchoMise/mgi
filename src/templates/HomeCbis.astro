@@ -1,0 +1,108 @@
+---
+// VARIANTE C bis : accueil mis à jour avec les retours du 13/11 (CR du 30/11), en maquette sans design.
+// Ordre décidé en réunion : Actualité la plus proche, une entrée par champ artistique, Témoignages récents.
+// Les blocs marqués data-blk réagissent au panneau « Options à trancher » (voir wire.css).
+import VousEtes from '../components/VousEtes.astro';
+import Visual from '../components/Visual.astro';
+import Section from '../components/Section.astro';
+import { getPage, EVENTS } from '../data/pages';
+import { pathOf } from '../data/variants';
+import { SITE } from '../data/site';
+interface Props { variant: string; id: string; }
+const { variant, id } = Astro.props;
+const page = getPage(id);
+const disciplines = [
+  { id: 'disc-theatre', name: 'Théâtre', tone: 'accent' },
+  { id: 'disc-photo', name: 'Photo', tone: 'primary' },
+  { id: 'disc-video', name: 'Vidéo', tone: 'secondary' },
+] as const;
+const temoignages = [
+  { who: 'Une enseignante', what: 'Interview vidéo [à fournir]', tone: 'secondary' },
+  { who: 'Un·e ado', what: 'Témoignage écrit [à compléter]', tone: 'primary' },
+  { who: 'Un·e artiste intervenant·e', what: 'Interview vidéo [à fournir]', tone: 'accent' },
+] as const;
+---
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow reveal">Paris 1er · Châtelet</p>
+      <h1 class="reveal" style="--i:1">{page.h1}</h1>
+      <p class="lead reveal" style="--i:2">{page.lead}</p>
+      <p class="reveal" style="--i:3; display:flex; gap:.75rem; flex-wrap:wrap">
+        <a class="btn" href={pathOf(variant, 'stages-ados')}>Trouver un stage <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={pathOf(variant, 'formations')}>Formation pro</a>
+      </p>
+    </div>
+    <div class="reveal" style="--i:2; position:relative">
+      <Visual tone="primary" ratio="1 / 1" label="Vidéo en boucle ou photo [à fournir]" />
+    </div>
+  </div>
+</section>
+
+<div data-blk="vous-accueil">
+  <Section title="Vous êtes ?" eyebrow="Entrer par votre profil">
+    <VousEtes variant={variant} size="home" />
+  </Section>
+</div>
+
+<div data-blk="actu"><Section tone="soft" title="À venir" eyebrow="Actualité">
+  <ul class="events">
+    {EVENTS.map((e) => (
+      <li class="event reveal"><p class="event__date">{e.date}</p><p class="event__title">{e.title}</p><span class="chip">{e.tag}</span></li>
+    ))}
+  </ul>
+  <p style="margin-top:1.5rem"><a class="btn btn--ghost" href={pathOf(variant, 'actualite')}>Toute l'actualité <span class="arrow" aria-hidden="true">→</span></a></p>
+</Section></div>
+
+<Section title="Choisissez votre champ artistique" eyebrow="Théâtre · Photo · Vidéo">
+  <ul class="disc-tiles">
+    {disciplines.map((d, n) => (
+      <li class="reveal" style={`--i:${n}`}>
+        <a class="disc-tile" href={pathOf(variant, d.id)}>
+          <Visual tone={d.tone} ratio="4 / 5" label={`Photo ${d.name.toLowerCase()} [à fournir]`} />
+          <span class="disc-tile__name">{d.name} <span class="arrow" aria-hidden="true">→</span></span>
+          <span class="disc-tile__sub">Stages ados · Formation pro · Ateliers scolaires</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+
+<div data-blk="temo"><Section title="Ils en parlent" eyebrow="Témoignages">
+  <div class="grid">
+    {temoignages.map((t, n) => (
+      <a class="card reveal" style={`--i:${n}`} href={pathOf(variant, 'temoignages')}>
+        <Visual tone={t.tone} ratio="16 / 10" label={t.what} />
+        <h3>{t.who}</h3>
+        <span class="go">Voir les témoignages <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    ))}
+  </div>
+</Section></div>
+
+<Section tone="primary">
+  <div class="two">
+    <div>
+      <h2 style="margin-top:0">Soutenez la Maison</h2>
+      <p class="lead">Un don permet à des enfants et des adolescent·es de pratiquer le théâtre, la photo et la vidéo.</p>
+      <p><a class="btn btn--ghost" href={pathOf(variant, 'soutenir')}>Soutenez-nous <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Restez informé·e</h2>
+      <p>La lettre mensuelle, les stages ados ou les formations : vous choisissez.</p>
+      <p><a class="btn btn--ghost" href={pathOf(variant, 'newsletter')}>Je m'abonne <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</Section>
+
+<Section title="Un lieu au cœur de Paris" eyebrow="Lieu et accès">
+  <div class="two">
+    <div>
+      <p class="lead">1 200 m² dédiés à la pratique : studio théâtre, labo photo, espaces multimédia, cabine d'enregistrement.</p>
+      <address style="font-style:normal">{SITE.streetAddress}, {SITE.postalCode} {SITE.city} · Métro Châtelet<br /><a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></address>
+      <p style="margin-top:1rem"><a class="btn btn--ghost" href={pathOf(variant, 'lieu-acces')}>Lieu et accès</a> <a class="btn btn--ghost" href={pathOf(variant, 'contact')}>Contact</a></p>
+    </div>
+    <Visual tone="secondary" ratio="16 / 10" label="Photo du lieu [à fournir]" />
+  </div>
+</Section>

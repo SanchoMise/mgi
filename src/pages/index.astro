@@ -5,6 +5,8 @@ import ProtoScript from '../components/ProtoScript.astro';
 import { VARIANTS } from '../data/variants';
 import { renderTree } from '../lib/tree';
 import theme from '../theme/theme.json';
+import { RETOURS } from '../data/retours';
+import { pathOf } from '../data/variants';
 ---
 <Base title="Prototype d'arborescence MGI | Guide" description="Prototype non indexé pour comparer plusieurs arborescences du futur site de la Maison du Geste et de l'Image.">
   <div data-proto data-variant="a" data-path="/" hidden></div>
@@ -13,7 +15,7 @@ import theme from '../theme/theme.json';
     <p class="eyebrow" style="margin-top:2rem">Prototype d'arborescence · non indexé</p>
     <h1>{VARIANTS.length} versions du futur site de la MGI</h1>
     <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>{VARIANTS.map((v) => v.key.toUpperCase()).join(' / ')}</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
-    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> les variantes D et E intègrent les retours de la réunion du 13 novembre (menu « Vous êtes ? », Actualité, Témoignages, Newsletter, Soutenez-nous). E reprend l'arborescence de D avec un design plus affirmé. A, B et C restent consultables à l'identique.</p>
+    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> la <strong>variante C bis</strong> reprend C avec les retours de la réunion du 13 novembre (compte rendu du 30/11), en <strong>maquette sans design</strong> : on y discute l'arborescence, pas les couleurs. Le bouton « Options à trancher » permet de comparer en direct les réponses possibles. A, B et C restent consultables à l'identique.</p>
     <div class="grid grid--3" style="margin-top:1rem">
       {VARIANTS.map((v, n) => (
         <a class={`card card--path is-${n + 1}`} href={`/${v.key}/`}>
@@ -32,10 +34,27 @@ import theme from '../theme/theme.json';
         </div>
       ))}
     </div>
+    <h2 style="margin-top:3rem">Retours du 13/11 : où les voir dans C bis</h2>
+    <p class="muted">Compte rendu de la réunion du 13 novembre (mis à jour le 30/11) et consultation de l'équipe du 9/11.</p>
+    <div class="retours-wrap">
+      <table class="retours">
+        <thead><tr><th scope="col">Retour de l'équipe</th><th scope="col">Statut</th><th scope="col">Dans la maquette</th></tr></thead>
+        <tbody>
+          {RETOURS.map((r) => (
+            <tr>
+              <td>{r.retour}</td>
+              <td><span class={`st st--${r.statut.replace(/\s+/g, '-').replace('é', 'e').replace('à', 'a')}`}>{r.statut}</span></td>
+              <td>{r.dans} {r.lien && pathOf('cbis', r.lien) && <a href={pathOf('cbis', r.lien)}>Voir la page →</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
     <h2 style="margin-top:3rem">Comment ça marche</h2>
     <ul>
       <li><strong>Plan du site :</strong> bouton « Plan du site » de la barre noire : l'arbre complet de la variante affichée, avec des liens.</li>
-      <li><strong>Couleurs :</strong> bouton « Couleurs » de la barre noire : saisons prédéfinies ou couleur libre. Tout le reste est calculé à partir d'une seule couleur.</li>
+      <li><strong>Couleurs :</strong> bouton « Couleurs » de la barre noire (variantes A, B, C) : saisons prédéfinies ou couleur libre. Tout le reste est calculé à partir d'une seule couleur. Absent de C bis, qui est volontairement en gris.</li>
+      <li><strong>Options à trancher (C bis) :</strong> « Vous êtes ? » (menu, pied de page ou accueil), Actualité et Témoignages sur l'accueil ou non. Le choix est enregistré dans votre navigateur.</li>
       <li><strong>Retours :</strong> bouton « Retours » : un commentaire par page, enregistré dans votre navigateur, à copier ou télécharger pour nous l'envoyer.</li>
       <li><strong>Infos SEO :</strong> title, description, H1, URL et clics depuis l'accueil de chaque page.</li>
       <li><strong>Contenu :</strong> les textes viennent du site actuel quand ils existent. <em class="tbd">[à compléter]</em> signale une information que la MGI doit fournir. Aucun tarif ni date n'a été inventé.</li>
@@ -44,3 +63,15 @@ import theme from '../theme/theme.json';
   </main>
   <ProtoScript />
 </Base>
+<style>
+  .retours-wrap { overflow-x: auto; margin-top: 1rem; }
+  .retours { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .retours th, .retours td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--color-border); }
+  .retours th { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); }
+  .retours td:first-child { width: 42%; }
+  .st { display: inline-block; padding: .15rem .6rem; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--color-text); white-space: nowrap; }
+  .st--applique { background: var(--color-text); color: var(--color-bg); }
+  .st--option { background: var(--color-primary-soft); }
+  .st--a-trancher { border-style: dashed; }
+  .st--hors-maquette { border-color: var(--color-border); color: var(--color-text-muted); }
+</style>
