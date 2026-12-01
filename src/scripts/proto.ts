@@ -71,13 +71,13 @@ export function initProto() {
   if (optInputs.length) {
     const saved = readOpts(); applyOpts(saved);
     optInputs.forEach((i) => { i.checked = (saved[i.dataset.opt!] ?? (i.defaultChecked ? i.value : '')) === i.value; });
-    optInputs.forEach((i) => i.addEventListener('change', () => { const o = readOpts(); o[i.dataset.opt!] = i.value; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); }));
+    optInputs.forEach((i) => i.addEventListener('change', () => { const o = readOpts(); o[i.dataset.opt!] = i.value; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); zebra(); }));
     const annot = root.querySelector<HTMLInputElement>('[data-opt-annot]');
     if (annot) {
       annot.checked = saved.annot !== 'off';
-      annot.addEventListener('change', () => { const o = readOpts(); o.annot = annot.checked ? 'on' : 'off'; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); });
+      annot.addEventListener('change', () => { const o = readOpts(); o.annot = annot.checked ? 'on' : 'off'; store.set(LS_OPTS, JSON.stringify(o)); applyOpts(o); zebra(); });
     }
-    root.querySelector('[data-opt-reset]')?.addEventListener('click', () => { store.del(LS_OPTS); applyOpts({}); optInputs.forEach((i) => { i.checked = i.defaultChecked; }); if (annot) annot.checked = true; });
+    root.querySelector('[data-opt-reset]')?.addEventListener('click', () => { store.del(LS_OPTS); applyOpts({}); optInputs.forEach((i) => { i.checked = i.defaultChecked; }); if (annot) annot.checked = true; zebra(); });
   }
 
   /* ---- couleurs ---- */
@@ -141,10 +141,33 @@ export function initProto() {
 }
 
 let vousOutside: ((e: Event) => void) | null = null;
+/** Maquette C bis : les zones de contenu alternent blanc / gris, en ne comptant que les blocs réellement affichés
+ *  (un bloc masqué par une option ne doit pas casser l'alternance). Le chapeau de page et la première zone restent blancs. */
+function zebra() {
+  const main = document.querySelector<HTMLElement>('.skin-wire main');
+  if (!main) return;
+  const zones: HTMLElement[] = [];
+  const push = (el: Element) => {
+    if (!(el instanceof HTMLElement) || el.matches('.annot')) return;
+    if (el.hasAttribute('data-blk')) { Array.from(el.children).forEach(push); return; }
+    zones.push(el);
+  };
+  Array.from(main.children).forEach(push);
+  let n = 0;
+  zones.forEach((el) => {
+    el.classList.remove('zone-grey', 'zone-white');
+    if (el.matches('.page-hero')) { el.classList.add('zone-white'); return; }
+    if (el.getClientRects().length === 0) return; // masqué (option)
+    el.classList.add(n % 2 === 1 ? 'zone-grey' : 'zone-white');
+    n++;
+  });
+}
+
 let tiltHandler: (() => void) | null = null;
 let headerHandler: (() => void) | null = null;
 
 function initPage() {
+  zebra();
   /* ---- menu mobile ---- */
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const menu = document.getElementById('menu');

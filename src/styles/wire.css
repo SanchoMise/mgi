@@ -89,3 +89,11 @@
 .foot-nl .btn { background: var(--color-on-ink); color: var(--color-ink); border-color: var(--color-on-ink); }
 .foot-nl .btn:hover { background: transparent; color: var(--color-on-ink); }
 .foot-nl__more { color: var(--color-on-ink); font-size: .9rem; }
+
+/* ---- Alternance de zones blanches et grises (classes posées par zebra() dans proto.ts) ---- */
+.skin-wire .zone-white { background: var(--color-bg) !important; color: var(--color-text); }
+.skin-wire .zone-grey { background: var(--color-surface) !important; color: var(--color-text); border-block: 1px solid var(--color-border); }
+.skin-wire .zone-white .card, .skin-wire .zone-white .event, .skin-wire .zone-white .session { background: var(--color-surface); }
+.skin-wire .zone-grey .card, .skin-wire .zone-grey .event, .skin-wire .zone-grey .session { background: var(--color-bg); }
+.skin-wire .zone-white .band--primary a:not(.btn), .skin-wire .zone-grey a:not(.btn):not(.card) { color: var(--color-text); }
+.skin-wire .related-band { margin-top: 0; border-top: 0; }
