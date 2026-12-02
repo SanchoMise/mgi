@@ -14,7 +14,7 @@ import { pathOf } from '../data/variants';
     <Logo class="" />
     <p class="eyebrow" style="margin-top:2rem">Prototype d'arborescence · non indexé</p>
     <h1>{VARIANTS.length} versions du futur site de la MGI</h1>
-    <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>{VARIANTS.map((v) => v.key.toUpperCase()).join(' / ')}</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
+    <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>{VARIANTS.map((v) => v.short ?? v.key.toUpperCase()).join(' / ')}</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
     <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> la <strong>variante C bis</strong> reprend C avec les retours de la réunion du 13 novembre (compte rendu du 30/11), en <strong>maquette sans design</strong> : on y discute l'arborescence, pas les couleurs. Le bouton « Options à trancher » permet de comparer en direct les réponses possibles. A, B et C restent consultables à l'identique.</p>
     <div class="grid grid--3" style="margin-top:1rem">
       {VARIANTS.map((v, n) => (

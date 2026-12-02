@@ -97,3 +97,10 @@
 .skin-wire .zone-grey .card, .skin-wire .zone-grey .event, .skin-wire .zone-grey .session { background: var(--color-bg); }
 .skin-wire .zone-white .band--primary a:not(.btn), .skin-wire .zone-grey a:not(.btn):not(.card) { color: var(--color-text); }
 .skin-wire .related-band { margin-top: 0; border-top: 0; }
+
+/* Encarts : le retour de l'équipe en entier (jamais tronqué), puis ce que fait la maquette : deux lignes étiquetées */
+.annot__body { display: grid; gap: .3rem; min-width: 0; }
+.annot__body p { margin: 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .75rem; align-items: baseline; }
+.annot__lbl { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #5a4d00; }
+.annot__said > span:last-child { font-weight: 700; }
+@media (max-width: 40rem) { .annot__body p { grid-template-columns: 1fr; gap: 0; } }

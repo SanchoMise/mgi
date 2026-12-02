@@ -13,7 +13,10 @@ const label = { 'appliqué': 'Appliqué', 'option': 'À comparer', 'à trancher'
       {items.map((r) => (
         <li class={`annot__item annot__item--${r.statut.replace(/\s+/g, '-').replace('é', 'e').replace('à', 'a')}`}>
           <span class="annot__tag">{label[r.statut]}</span>
-          <span><strong>{r.retour.length > 150 ? r.retour.slice(0, 147).replace(/\s\S*$/, '') + '…' : r.retour}</strong><br />{r.dans}</span>
+          <div class="annot__body">
+            <p class="annot__said"><span class="annot__lbl">Retour de l'équipe</span><span>{r.retour}</span></p>
+            <p class="annot__done"><span class="annot__lbl">Dans la maquette</span><span>{r.dans}</span></p>
+          </div>
         </li>
       ))}
     </ul>
