@@ -15,8 +15,14 @@ const page = getPage(id);
   <div class="wrap prose">
     <div>
       {page.video && (
+        <>
+        <h2 style="font-size:1.6rem;margin-top:0">{page.video.title}</h2>
+        {page.video.meta && <p><strong>{page.video.meta}</strong></p>}
+        {page.video.text?.map((t) => <p>{t}</p>)}
         <iframe class="video" src={`https://player.vimeo.com/video/${page.video.vimeo}?dnt=1`} title={page.video.title}
           loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+        {page.video.link && <p><a href={page.video.link.href} target="_blank" rel="noopener">{page.video.link.label} →</a></p>}
+        </>
       )}
       {page.body?.map((p) => <p set:html={rich(p)} />)}
       {page.cta && <p style="margin-top:1.5rem"><a class="btn" href={page.cta.href} target="_blank" rel="noopener">{page.cta.label} <span class="arrow" aria-hidden="true">→</span></a></p>}

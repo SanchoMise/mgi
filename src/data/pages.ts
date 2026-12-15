@@ -33,7 +33,7 @@ export interface PageDef {
   faq?: Faq[];
   tags?: string[];
   discipline?: string;
-  video?: { vimeo: string; title: string };                       // vidéo Vimeo intégrée à une page texte
+  video?: { vimeo: string; title: string; meta?: string; text?: string[]; link?: { label: string; href: string } };                       // vidéo Vimeo intégrée à une page texte
   cta?: { label: string; href: string; note?: string };            // bouton principal d'une page texte (ex. don)
   levels?: { name: string; sub: string; filter: string }[];       // gabarit « scolaire » : exemples par niveau → galerie
   lists?: { id: string; label: string; sub: string }[];           // gabarit « newsletter » : listes au choix
@@ -596,10 +596,20 @@ const pages: PageDef[] = [
     h1: 'Ressources',
     lead: "Des moments parallèles à l'activité, enregistrés : lectures, conférences, séminaires.",
     body: [
-      "Par des artistes, des intervenant·es, des chercheur·euses et des stagiaires.",
-      'Titre et présentation de chaque captation : [à compléter].',
+      "Les captations réunissent des artistes, des intervenant·es, des chercheur·euses et des stagiaires.",
     ],
-    video: { vimeo: '1255228441', title: 'Exemple de captation' },
+    video: {
+      vimeo: '1255228441',
+      // Repris de la fiche Vimeo de la MGI et de la page du cycle sur mgi-paris.org.
+      title: "Écritures théâtrales jeunesse à l'honneur · Lecture #1",
+      meta: 'Mardi 1er décembre 2026 · 1 h 13',
+      text: [
+        "Les éditions Espaces 34 invitent Océane Caïraty, Ysanis Padonou et Mélody Pini à lire des extraits de « Qu'est-ce qui réveille en moi la tempête ? » de Métie Navajo.",
+        "Discussion sur les écritures jeunesse animée par Stanislas Nordey avec les auteur·rices Fabien Arca, Claudine Galea, Métie Navajo et Stéphane Bientz.",
+        "Premier rendez-vous d'un cycle mensuel de lectures de nouveautés du répertoire théâtral pour la jeunesse, construit avec l'Association des maisons d'édition théâtrale (AMETh) et les maisons d'édition.",
+      ],
+      link: { label: 'Le cycle de lectures sur le site actuel', href: 'https://www.mgi-paris.org/cycle-de-lectures-ecritures-theatrales-jeunesse-ameth/' },
+    },
     source: 'à compléter', audience: 'Tous',
     related: ['actualite', 'temoignages'],
   },
