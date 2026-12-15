@@ -3,11 +3,13 @@
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import CardGrid from '../components/CardGrid.astro';
+import Formats from '../components/Formats.astro';
 import Related from '../components/Related.astro';
 import Visual from '../components/Visual.astro';
 import Apostrophe from '../components/Apostrophe.astro';
 import { rich } from '../lib/text';
 import { getPage } from '../data/pages';
+import { indexVariant } from '../data/variants';
 import { pathOf } from '../data/variants';
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
@@ -41,4 +43,5 @@ const contact = pathOf(variant, 'contact')!;
 <Section title="Pour construire votre projet">
   <CardGrid variant={variant} ids={page.cards ?? []} />
 </Section>
+{indexVariant(variant).get(id)?.node.formats && <Formats />}
 <Related variant={variant} ids={page.related} />

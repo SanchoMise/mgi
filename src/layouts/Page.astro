@@ -18,6 +18,7 @@ import Discipline from '../templates/Discipline.astro';
 import Scolaire from '../templates/Scolaire.astro';
 import Actualite from '../templates/Actualite.astro';
 import Newsletter from '../templates/Newsletter.astro';
+import Collectifs from '../templates/Collectifs.astro';
 import { getPage, type Template } from '../data/pages';
 import { pathOf, indexVariant, getVariant } from '../data/variants';
 
@@ -27,7 +28,7 @@ const page = getPage(id);
 const path = pathOf(variant, id)!;
 const map: Record<Template, any> = {
   home: Home, hub: Hub, stage: Offer, ecole: Offer, formation: Offer, text: TextPage,
-  lieu: Lieu, contact: Contact, realisation: Realisation, gallery: Gallery, discipline: Discipline, scolaire: Scolaire, actualite: Actualite, newsletter: Newsletter,
+  lieu: Lieu, contact: Contact, realisation: Realisation, gallery: Gallery, discipline: Discipline, scolaire: Scolaire, actualite: Actualite, newsletter: Newsletter, collectifs: Collectifs,
 };
 const Body = map[page.template];
 // Ton de couleur de la page (design « bold ») : suit la rubrique de premier niveau.
@@ -42,7 +43,7 @@ const tone = id === 'home' ? 0 : (Math.max(0, tops.indexOf(top?.id ?? '')) % 4) 
   <Header variant={variant} id={id} />
   <div class="pagetop" data-tone={tone}>
     {id !== 'home' && <Breadcrumb variant={variant} id={id} />}
-    <main id="contenu" class={id === 'home' ? 'is-home' : undefined}>{getVariant(variant).annotations && <Annotations id={id} />}<Body variant={variant} id={id} /></main>
+    <main id="contenu" class={id === 'home' ? 'is-home' : undefined}>{getVariant(variant).annotations && <Annotations id={id} variant={variant} />}<Body variant={variant} id={id} /></main>
   </div>
   <Footer variant={variant} />
   <ProtoScript />

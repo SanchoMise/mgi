@@ -2,13 +2,16 @@
 // Encart « retours de la réunion » en haut de la page (maquette C bis) : ce que la page applique, ce qui reste à trancher.
 // Masquable avec le panneau « Options ». Source : src/data/retours.ts.
 import { retoursFor } from '../data/retours';
-interface Props { id: string; }
-const items = retoursFor(Astro.props.id);
-const label = { 'appliqué': 'Appliqué', 'option': 'À comparer', 'à trancher': 'À trancher', 'hors maquette': 'Hors maquette' } as const;
+import { getVariant } from '../data/variants';
+interface Props { id: string; variant: string; }
+const reunion = getVariant(Astro.props.variant).reunion ?? '1312';
+const items = retoursFor(Astro.props.id, reunion);
+const date = reunion === '1012' ? '10/12' : '13/11';
+const label = { 'appliqué': 'Appliqué', 'proposition': 'Proposition', 'option': 'À comparer', 'à trancher': 'À trancher', 'hors maquette': 'Hors maquette' } as const;
 ---
 {items.length > 0 && (
   <details class="annot" open={Astro.props.id !== 'home'}>
-    <summary class="annot__title">Retours du 13/11 sur cette page ({items.length})</summary>
+    <summary class="annot__title">Retours du {date} sur cette page ({items.length})</summary>
     <ul>
       {items.map((r) => (
         <li class={`annot__item annot__item--${r.statut.replace(/\s+/g, '-').replace('é', 'e').replace('à', 'a')}`}>

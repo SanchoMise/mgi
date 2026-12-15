@@ -6,11 +6,11 @@ import Sessions from '../components/Sessions.astro';
 import Related from '../components/Related.astro';
 import GalleryLink from '../components/GalleryLink.astro';
 import { getPage } from '../data/pages';
-import { childrenOf } from '../data/variants';
+import { childrenOf, indexVariant } from '../data/variants';
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
 const page = getPage(id);
-const ids = page.cards ?? childrenOf(variant, id).map((c) => c.id);
+const ids = indexVariant(variant).get(id)?.node.cards ?? page.cards ?? childrenOf(variant, id).map((c) => c.id);
 ---
 <PageHero id={id} />
 <Section class="" title={page.sessions ? 'Prochaines sessions' : undefined}>

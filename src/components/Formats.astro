@@ -1,0 +1,14 @@
+---
+// Les deux formats d'ateliers collectifs (CR du 10/12 : noms et durées). Ce sont des formats, pas des rubriques.
+import Section from './Section.astro';
+import { rich } from '../lib/text';
+const formats = [
+  { name: 'Séance « Pour voir »', duree: '3 h', txt: 'Contenu de la séance : [à compléter].' },
+  { name: 'Parcours sur mesure', duree: 'de 6 h à 60 h', txt: 'Construit avec vous et un·e artiste : [à compléter].' },
+];
+---
+<Section title="Deux formats possibles" eyebrow="Quel que soit votre groupe">
+  <ul class="formats">
+    {formats.map((f) => <li><h3>{f.name}</h3><p><strong>{f.duree}</strong></p><p set:html={rich(f.txt)} /></li>)}
+  </ul>
+</Section>

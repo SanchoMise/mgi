@@ -5,7 +5,7 @@
 export type Template =
   | 'home' | 'hub' | 'stage' | 'ecole' | 'formation' | 'lieu' | 'realisation'
   | 'discipline' | 'text' | 'gallery' | 'contact'
-  | 'scolaire' | 'actualite' | 'newsletter';   // gabarits ajoutés pour la variante D (retours MGI du 13/11)
+  | 'scolaire' | 'actualite' | 'newsletter' | 'collectifs';   // gabarits ajoutés pour la variante D (retours MGI du 13/11)
 
 export type Source = 'réel' | 'adapté' | 'à compléter';
 
@@ -549,6 +549,60 @@ const pages: PageDef[] = [
     related: ['accueil-espaces', 'lieu-acces', 'contact'],
   },
 
+  /* ---------- Variante D : réunion du 10 décembre 2026 ---------- */
+  {
+    id: 'collectifs', slug: 'ateliers-collectifs', label: 'Ateliers collectifs', template: 'collectifs',
+    title: 'Ateliers collectifs à Paris : classes, champ social, équipes | MGI',
+    description: "Ateliers de théâtre, photo et vidéo pour les groupes : classes, structures du champ social, équipes de l'enfance et de la jeunesse. MGI, Paris 1er.",
+    h1: 'Ateliers collectifs',
+    lead: "Des ateliers pour les groupes, avec l'ensemble des professionnel·les de l'enfance et de la jeunesse.",
+    source: 'à compléter', audience: "Professionnel·les de l'enfance et de la jeunesse",
+    related: ['formations', 'lieu-acces', 'contact'],
+  },
+  {
+    id: 'temps-scolaire', slug: 'temps-scolaire', label: 'Ateliers en temps scolaire', template: 'scolaire',
+    title: 'Ateliers en temps scolaire à Paris : de la maternelle au lycée | MGI',
+    description: "Parcours artistiques avec une classe, de la maternelle à la terminale : mode d'emploi, parcours croisés, exemples par niveau. MGI, Paris 1er.",
+    h1: 'Ateliers en temps scolaire',
+    lead: "De la maternelle à la terminale, un parcours artistique construit avec l'enseignant·e et un·e artiste.",
+    body: [
+      "Note d'intention de la MGI : [à compléter, texte à rédiger par l'équipe].",
+      "Théâtre, vidéo et photographie sont les trois disciplines principales ; elles peuvent s'articuler selon les objectifs artistiques et pédagogiques.",
+    ],
+    levels: [
+      { name: 'Maternelle et élémentaire', sub: '[exemples à compléter]', filter: 'Scolaire' },
+      { name: 'Collège', sub: 'dont ULIS et SEGPA · [exemples à compléter]', filter: 'Scolaire' },
+      { name: 'Lycée', sub: 'général, technologique, professionnel · [exemples à compléter]', filter: 'Scolaire' },
+    ],
+    source: 'adapté', audience: 'Enseignant·es',
+    cards: ['ateliers-classe', 'parcours-croises', 'stage-3e'],
+    related: ['collectifs', 'formations', 'contact'],
+  },
+  {
+    id: 'equipes', slug: 'vos-equipes', label: 'Faire groupe avec vos équipes', template: 'text',
+    title: 'Faire groupe avec vos équipes : ateliers artistiques à Paris 1er | MGI',
+    description: "Ateliers de théâtre, photo et vidéo pour les équipes : structures de l'enfance et de la jeunesse, entreprises. Maison du Geste et de l'Image, Paris.",
+    h1: 'Faire groupe avec vos équipes',
+    lead: "Un temps de pratique artistique pour une équipe : structures de l'enfance et de la jeunesse comme entreprises.",
+    body: ['Publics visés : [à confirmer avec la MGI].', 'Déroulé, durée et tarifs : [à compléter].'],
+    source: 'à compléter', audience: 'Équipes et entreprises',
+    related: ['accueil-espaces', 'collectifs', 'contact'],
+  },
+  {
+    id: 'captations', slug: 'ressources', label: 'Ressources', template: 'text',
+    title: 'Ressources : lectures, conférences et séminaires filmés | MGI Paris',
+    description: "Captations de moments parallèles aux ateliers de la MGI : lectures d'auteur·rices et de stagiaires, conférences, séminaires.",
+    h1: 'Ressources',
+    lead: "Des moments parallèles à l'activité, enregistrés : lectures, conférences, séminaires.",
+    body: [
+      "Par des artistes, des intervenant·es, des chercheur·euses et des stagiaires.",
+      'Titre et présentation de chaque captation : [à compléter].',
+    ],
+    cta: { label: 'Voir un exemple (Vimeo)', href: 'https://vimeo.com/1255228441' },
+    source: 'à compléter', audience: 'Tous',
+    related: ['actualite', 'temoignages'],
+  },
+
   /* ---------- Disciplines (variante B) ---------- */
   ...(['photo', 'video', 'theatre', 'son', 'danse'] as const).map((d): PageDef => {
     const names = { photo: 'Photo', video: 'Vidéo', theatre: 'Théâtre', son: 'Son', danse: 'Danse' } as const;
@@ -562,7 +616,7 @@ const pages: PageDef[] = [
       lead: real ? `Toute l'offre ${names[d].toLowerCase()} de la MGI sur une page, selon votre profil.` : `[Offre ${names[d].toLowerCase()} à confirmer : citée dans le brief, peu visible sur le site 2026-2027.]`,
       source: real ? 'adapté' : 'à compléter', discipline: d,
       schema: ['Course'],
-      cards: real ? [stageId, ...formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)), 'ateliers-classe', 'scolaires'] : formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)),
+      cards: real ? [stageId, ...formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)), 'ateliers-classe', 'scolaires', 'temps-scolaire'] : formationIds.filter((id) => FORMATIONS.find(([s, , , dd]) => `formation-${s}` === id && dd === d)),
       related: ['stages-ados', 'formations', 'ecoles', 'contact'],
     };
   }),

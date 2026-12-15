@@ -9,4 +9,4 @@ import HomeCbis from './HomeCbis.astro';
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
 ---
-{variant === 'cbis' ? <HomeCbis variant={variant} id={id} /> : variant === 'a' ? <HomeA variant={variant} id={id} /> : variant === 'b' ? <HomeB variant={variant} id={id} /> : variant === 'e' ? <HomeE variant={variant} id={id} /> : variant === 'd' ? <HomeD variant={variant} id={id} /> : <HomeC variant={variant} id={id} />}
+{variant === 'cbis' || variant === 'd' ? <HomeCbis variant={variant} id={id} /> : variant === 'a' ? <HomeA variant={variant} id={id} /> : variant === 'b' ? <HomeB variant={variant} id={id} /> : variant === 'e' ? <HomeE variant={variant} id={id} /> : variant === 'd0' ? <HomeD variant={variant} id={id} /> : <HomeC variant={variant} id={id} />}

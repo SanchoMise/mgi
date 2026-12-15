@@ -5,7 +5,7 @@ import ProtoScript from '../components/ProtoScript.astro';
 import { VARIANTS } from '../data/variants';
 import { renderTree } from '../lib/tree';
 import theme from '../theme/theme.json';
-import { RETOURS } from '../data/retours';
+import { RETOURS, RETOURS_1012 } from '../data/retours';
 import { pathOf } from '../data/variants';
 ---
 <Base title="Prototype d'arborescence MGI | Guide" description="Prototype non indexé pour comparer plusieurs arborescences du futur site de la Maison du Geste et de l'Image.">
@@ -15,7 +15,8 @@ import { pathOf } from '../data/variants';
     <p class="eyebrow" style="margin-top:2rem">Prototype d'arborescence · non indexé</p>
     <h1>{VARIANTS.length} versions du futur site de la MGI</h1>
     <p class="lead">Cliquez dans chaque variante comme un visiteur. Le sélecteur <strong>{VARIANTS.map((v) => v.short ?? v.key.toUpperCase()).join(' / ')}</strong> en haut de chaque page vous fait passer à la page équivalente dans une autre arborescence.</p>
-    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> la <strong>variante C bis</strong> reprend C avec les retours de la réunion du 13 novembre (compte rendu du 30/11), en <strong>maquette sans design</strong> : on y discute l'arborescence, pas les couleurs. Le bouton « Options à trancher » permet de comparer en direct les réponses possibles. A, B et C restent consultables à l'identique.</p>
+    <p class="note" style="margin-top:1.5rem"><strong>Nouveau :</strong> la <strong>variante D</strong> applique les décisions de la réunion du 10 décembre et propose une réponse aux points encore ouverts (maquette sans design). <a href="/d/">Voir la variante D →</a></p>
+    <p class="note" style="margin-top:1rem">La <strong>variante C bis</strong> reprend C avec les retours de la réunion du 13 novembre (compte rendu du 30/11), en <strong>maquette sans design</strong> : on y discute l'arborescence, pas les couleurs. Le bouton « Options à trancher » permet de comparer en direct les réponses possibles. A, B et C restent consultables à l'identique.</p>
     <div class="grid grid--3" style="margin-top:1rem">
       {VARIANTS.map((v, n) => (
         <a class={`card card--path is-${n + 1}`} href={`/${v.key}/`}>
@@ -33,6 +34,22 @@ import { pathOf } from '../data/variants';
           <Fragment set:html={renderTree(v.key, { maxDepth: 2, collapse: ['formations'] })} />
         </div>
       ))}
+    </div>
+    <h2 style="margin-top:3rem">Réunion du 10/12 : ce que fait la variante D</h2>
+    <p class="muted">« Proposition » : le point était ouvert, voici notre choix et sa raison. À valider.</p>
+    <div class="retours-wrap">
+      <table class="retours">
+        <thead><tr><th scope="col">Retour de l'équipe</th><th scope="col">Statut</th><th scope="col">Dans la maquette</th></tr></thead>
+        <tbody>
+          {RETOURS_1012.map((r) => (
+            <tr>
+              <td>{r.retour}</td>
+              <td><span class={`st st--${r.statut === 'proposition' ? 'a-trancher' : 'applique'}`}>{r.statut}</span></td>
+              <td>{r.dans} {r.lien && pathOf('d', r.lien) && <a href={pathOf('d', r.lien)}>Voir la page →</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
     <h2 style="margin-top:3rem">Retours du 13/11 : où les voir dans C bis</h2>
     <p class="muted">Compte rendu de la réunion du 13 novembre (mis à jour le 30/11) et consultation de l'équipe du 9/11.</p>

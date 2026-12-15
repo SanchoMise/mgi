@@ -15,7 +15,7 @@ const skin = VARIANTS.find((v) => v.key === variant)?.skin;
 const initial = theme.seasons.find((s) => s.id === seasonId)!;
 const css = paletteToCss(buildPalette(initial.primary));
 const wire = VARIANTS.find((v) => v.key === variant)?.wire;
-const htmlClass = [skin ? `no-js skin-${skin}` : 'no-js', wire ? 'skin-wire' : ''].filter(Boolean).join(' ');
+const htmlClass = [skin ? `no-js skin-${skin}` : 'no-js', wire ? 'skin-wire' : '', VARIANTS.find((v) => v.key === variant)?.options ? 'has-options' : ''].filter(Boolean).join(' ');
 ---
 <!doctype html>
 <html lang="fr" class={htmlClass} style={css}>

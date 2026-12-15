@@ -9,7 +9,7 @@ interface Props { variant: string; }
 const { variant } = Astro.props;
 const v = getVariant(variant);
 // Variante D : colonnes seulement pour les rubriques qui ont des sous-pages, plus une colonne « À découvrir ».
-const groups = footerNav(variant).filter((g) => !v.discover || childrenOf(variant, g.id).length > 0).filter((g) => !v.discover || ['stages-ados', 'formations', 'scolaires', 'maison'].includes(g.id));
+const groups = footerNav(variant).filter((g) => !v.discover || childrenOf(variant, g.id).length > 0).filter((g) => !v.discover || ['stages-ados', 'formations', 'scolaires', 'collectifs', 'maison'].includes(g.id));
 const discover = (v.discover?.ids ?? []).map((id) => ({ id, href: pathOf(variant, id), label: getPage(id).label })).filter((d) => d.href);
 ---
 <footer class="site-footer">

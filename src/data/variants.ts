@@ -8,6 +8,8 @@ export interface Node {
   label?: string;     // remplace le libellé de menu dans cette variante
   nav?: boolean;      // false : absent du menu principal (présent dans le pied de page)
   galleryFilter?: string; // affiche un lien vers la galerie des ateliers, déjà filtrée sur ce public
+  cards?: string[];       // pour un hub : remplace les pages mises en avant
+  formats?: boolean;      // affiche les deux formats d'ateliers collectifs (voir Formats.astro)
   children?: Node[];
 }
 
@@ -28,6 +30,8 @@ export interface Variant {
   footerNewsletter?: boolean; // mini-formulaire newsletter en pied de page
   annotations?: boolean;      // encarts « retour de la réunion » en haut de chaque page (retours.ts)
   options?: boolean;          // panneau « Options » : réponses alternatives à comparer en direct
+  outils?: string[];          // pages en accès rapide (picto + libellé) dans l'en-tête, hors menu
+  reunion?: '1312' | '1012';  // quels retours annoter (retours.ts) ; défaut : 13/11
 }
 
 const f = (slug: string): Node => ({ id: `formation-${slug}` });
@@ -104,8 +108,8 @@ const ALL: Variant[] = [
     },
   },
   {
-    key: 'd',
-    name: 'Variante D',
+    key: 'd0',
+    name: 'Variante D (13/11)',
     tagline: 'Après la réunion du 13/11',
     description: 'Hybride (C) avec un menu secondaire « Vous êtes ? », les champs artistiques relayés depuis l\'accueil, une Actualité et des Témoignages, Newsletter et Soutenez-nous dans le menu principal.',
     cta: 'soutenir',
@@ -143,7 +147,7 @@ const ALL: Variant[] = [
 ];
 
 // Variante E : même arborescence que D, habillage plus tranché (inspiré de _pige : aplats de couleur, titres géants, biais).
-const D = ALL.find((v) => v.key === 'd')!;
+const D = ALL.find((v) => v.key === 'd0')!;
 ALL.push({
   ...D,
   key: 'e',
@@ -178,9 +182,65 @@ ALL.splice(ALL.findIndex((v) => v.key === 'c') + 1, 0, {
   options: true,
 });
 
+// ---------------------------------------------------------------------------------------------
+// Variante D : C bis avec les décisions de la réunion du 10/12. Les points encore ouverts sont tranchés
+// par une proposition, argumentée dans les encarts (retours.ts, RETOURS_1012). C bis reste telle quelle.
+const maisonD: Node = {
+  id: 'maison',
+  cards: ['qui-sommes-nous', 'equipe', 'partenaires', 'presse', 'lieu-acces', 'contact', 'themes'],
+  children: [...maison.children!, { id: 'themes' }],
+};
+ALL.splice(ALL.findIndex((v) => v.key === 'cbis') + 1, 0, {
+  key: 'd',
+  name: 'Variante D',
+  tagline: 'Après la réunion du 10/12',
+  description: "C bis avec les choix validés le 10/12, et une proposition argumentée pour chaque point encore ouvert (Ateliers collectifs, galerie, Ressources, Newsletter et Soutenez-nous). Maquette neutre, sans design.",
+  wire: true,
+  noCta: true,
+  footerNewsletter: true,
+  annotations: true,
+  reunion: '1012',
+  outils: ['newsletter', 'soutenir'],
+  secondary: {
+    title: 'Vous êtes ?',
+    items: [
+      { id: 'tarifs-inscription', label: 'Parent', sub: 'Tarifs et inscription' },
+      { id: 'stages-ados', label: 'Ados', sub: 'Stages et ateliers' },
+      { id: 'temps-scolaire', label: 'Professeur·e', sub: 'Ateliers en temps scolaire' },
+      { id: 'relais-social', label: 'Relais du champ social', sub: 'Groupes et structures' },
+      { id: 'equipes', label: 'Entreprise', sub: 'Faire groupe avec vos équipes' },
+      { id: 'soutenir', label: 'Mécène', sub: 'Soutenir la MGI' },
+    ],
+  },
+  discover: { title: 'À découvrir', ids: ['actualite', 'temoignages', 'captations', 'disc-theatre', 'disc-photo', 'disc-video', 'newsletter', 'soutenir'] },
+  root: {
+    id: 'home',
+    children: [
+      { id: 'stages-ados', galleryFilter: 'Ateliers vacances', children: [{ id: 'stage-photo' }, { id: 'stage-video' }, { id: 'stage-theatre' }, { id: 'samedis' }, { id: 'stage-3e' }, { id: 'tarifs-inscription' }] },
+      { id: 'formations', slug: 'formation', label: 'Formation', children: [...formationNodes(), { id: 'artistes' }] },
+      {
+        id: 'collectifs',
+        children: [
+          { id: 'temps-scolaire', galleryFilter: 'Scolaire', formats: true, children: [{ id: 'ateliers-classe' }, { id: 'parcours-croises' }] },
+          { id: 'relais-social', slug: 'champ-social', label: 'Groupes et relais du champ social', galleryFilter: 'Champ social', formats: true },
+          { id: 'equipes', formats: true, children: [{ id: 'accueil-espaces' }] },
+          { id: 'realisations', children: [{ id: 'real-cines' }, { id: 'real-etranges' }] },
+        ],
+      },
+      maisonD,
+      { id: 'newsletter', nav: false },
+      { id: 'soutenir', nav: false },
+      { id: 'actualite', nav: false },
+      { id: 'temoignages', nav: false },
+      { id: 'captations', nav: false },
+      { id: 'disc-theatre', nav: false }, { id: 'disc-photo', nav: false }, { id: 'disc-video', nav: false },
+    ],
+  },
+});
+
 // Variantes retirées du site (réunion du 10/12 : on ne montre pas le design). Les fichiers sont conservés : pour les remettre,
 // il suffit de les enlever de cette liste.
-export const ARCHIVED_KEYS = ['d', 'e'];
+export const ARCHIVED_KEYS = ['d0', 'e'];
 export const VARIANTS: Variant[] = ALL.filter((v) => !ARCHIVED_KEYS.includes(v.key));
 
 export const DEFAULT_VARIANT = 'c';

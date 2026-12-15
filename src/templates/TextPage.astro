@@ -1,9 +1,11 @@
 ---
 import PageHero from '../components/PageHero.astro';
+import Formats from '../components/Formats.astro';
 import Related from '../components/Related.astro';
 import GalleryLink from '../components/GalleryLink.astro';
 import { rich } from '../lib/text';
 import { getPage } from '../data/pages';
+import { indexVariant } from '../data/variants';
 interface Props { variant: string; id: string; }
 const { variant, id } = Astro.props;
 const page = getPage(id);
@@ -20,4 +22,5 @@ const page = getPage(id);
     </div>
   </div>
 </section>
+{indexVariant(variant).get(id)?.node.formats && <Formats />}
 <Related variant={variant} ids={page.related} />

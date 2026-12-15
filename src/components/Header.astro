@@ -35,6 +35,18 @@ const ctaLabel = ctaId ? getPage(ctaId).label : "S'inscrire";
           </li>
         )}
       </ul>
+      {getVariant(variant).outils && (
+        <ul class="nav-outils">
+          {getVariant(variant).outils!.map((o) => (
+            <li><a href={pathOf(variant, o)} aria-current={id === o ? 'page' : undefined}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                {o === 'newsletter' ? <path d="M3 5h18v14H3zM3 6l9 7 9-7" /> : <path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z" />}
+              </svg>
+              <span>{getPage(o).label}</span>
+            </a></li>
+          ))}
+        </ul>
+      )}
       {!getVariant(variant).noCta && <a class="btn btn--sm" href={cta}>{ctaLabel} <span class="arrow" aria-hidden="true">→</span></a>}
     </nav>
   </div>
