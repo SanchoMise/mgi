@@ -176,16 +176,19 @@ function initPage() {
     toggle.setAttribute('aria-expanded', String(open));
   });
 
-  /* ---- menu « Vous êtes ? » : s'ouvre au clic, se ferme au clic ailleurs ou avec Échap ---- */
-  const vBtn = document.querySelector<HTMLButtonElement>('[data-vous-toggle]');
-  const vPanel = document.getElementById('vous-panel');
+  /* ---- menus dépliants (« Vous êtes ? », sous-rubriques) : au clic ; fermeture au clic ailleurs ou avec Échap ---- */
+  const menus = [...document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]')]
+    .map((btn) => ({ btn, panel: document.getElementById(btn.getAttribute('aria-controls')!)! }));
+  const setOpen = (m: (typeof menus)[number], open: boolean) => { m.panel.hidden = !open; m.btn.setAttribute('aria-expanded', String(open)); };
   if (vousOutside) { document.removeEventListener('click', vousOutside); document.removeEventListener('keydown', vousOutside); vousOutside = null; }
-  if (vBtn && vPanel) {
-    const setOpen = (open: boolean) => { vPanel.hidden = !open; vBtn.setAttribute('aria-expanded', String(open)); };
-    vBtn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(vPanel.hidden); });
+  if (menus.length) {
+    menus.forEach((m) => m.btn.addEventListener('click', (e) => { e.stopPropagation(); const open = m.panel.hidden; menus.forEach((x) => setOpen(x, x === m && open)); }));
     vousOutside = (e: Event) => {
-      if (e.type === 'keydown') { if ((e as KeyboardEvent).key === 'Escape') { setOpen(false); vBtn.focus(); } return; }
-      if (!vPanel.hidden && !vPanel.contains(e.target as Node)) setOpen(false);
+      menus.forEach((m) => {
+        if (m.panel.hidden) return;
+        if (e.type === 'keydown') { if ((e as KeyboardEvent).key === 'Escape') { setOpen(m, false); m.btn.focus(); } return; }
+        if (!m.panel.contains(e.target as Node)) setOpen(m, false);
+      });
     };
     document.addEventListener('click', vousOutside);
     document.addEventListener('keydown', vousOutside);

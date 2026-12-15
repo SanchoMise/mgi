@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Apostrophe from './Apostrophe.astro';
-import { mainNav, pathOf, indexVariant, getVariant } from '../data/variants';
+import { mainNav, pathOf, indexVariant, getVariant, childrenOf } from '../data/variants';
 import { getPage } from '../data/pages';
 
 interface Props { variant: string; id: string; }
@@ -25,10 +25,20 @@ const ctaLabel = ctaId ? getPage(ctaId).label : "S'inscrire";
     <button class="btn btn--ghost btn--sm nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
     <nav class={`nav${vous.length ? ' nav--dense' : ''}`} id="menu" aria-label="Navigation principale">
       <ul>
-        {nav.map((e) => <li><a href={e.path} aria-current={top?.id === e.id ? 'page' : undefined}>{e.label}</a></li>)}
+        {nav.map((e) => !getVariant(variant).sousMenus?.includes(e.id)
+          ? <li><a href={e.path} aria-current={top?.id === e.id ? 'page' : undefined}>{e.label}</a></li>
+          : (
+            <li class="vous-menu sous-menu">
+              <a href={e.path} aria-current={top?.id === e.id ? 'page' : undefined}>{e.label}</a>
+              <button class="sous-menu__btn" type="button" aria-expanded="false" aria-controls={`sous-${e.id}`} aria-label={`Sous-rubriques : ${e.label}`} data-menu-toggle><span aria-hidden="true">▾</span></button>
+              <ul class="vous-menu__panel" id={`sous-${e.id}`} hidden>
+                {childrenOf(variant, e.id).map((c) => <li><a href={c.path}><strong>{c.label}</strong></a></li>)}
+              </ul>
+            </li>
+          ))}
         {sec && vous.length > 0 && (
           <li class="vous-menu">
-            <button class="vous-menu__btn" type="button" aria-expanded="false" aria-controls="vous-panel" data-vous-toggle>{sec.title} <span class="vous-menu__caret" aria-hidden="true">▾</span></button>
+            <button class="vous-menu__btn" type="button" aria-expanded="false" aria-controls="vous-panel" data-menu-toggle data-vous-toggle>{sec.title} <span class="vous-menu__caret" aria-hidden="true">▾</span></button>
             <ul class="vous-menu__panel" id="vous-panel" hidden>
               {vous.map((i) => <li><a href={i.href}><strong>{i.label}</strong>{i.sub && <small>{i.sub}</small>}</a></li>)}
             </ul>

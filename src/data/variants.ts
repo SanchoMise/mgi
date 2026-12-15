@@ -30,6 +30,7 @@ export interface Variant {
   footerNewsletter?: boolean; // mini-formulaire newsletter en pied de page
   annotations?: boolean;      // encarts « retour de la réunion » en haut de chaque page (retours.ts)
   options?: boolean;          // panneau « Options » : réponses alternatives à comparer en direct
+  sousMenus?: string[];       // rubriques du menu dont les sous-pages se déplient
   outils?: string[];          // pages en accès rapide (picto + libellé) dans l'en-tête, hors menu
   reunion?: '1312' | '1012';  // quels retours annoter (retours.ts) ; défaut : 13/11
 }
@@ -201,6 +202,7 @@ ALL.splice(ALL.findIndex((v) => v.key === 'cbis') + 1, 0, {
   annotations: true,
   reunion: '1012',
   outils: ['newsletter', 'soutenir'],
+  sousMenus: ['collectifs'],
   secondary: {
     title: 'Vous êtes ?',
     items: [
