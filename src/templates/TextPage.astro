@@ -14,6 +14,10 @@ const page = getPage(id);
 <section class="section" style="padding-top:0">
   <div class="wrap prose">
     <div>
+      {page.video && (
+        <iframe class="video" src={`https://player.vimeo.com/video/${page.video.vimeo}?dnt=1`} title={page.video.title}
+          loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+      )}
       {page.body?.map((p) => <p set:html={rich(p)} />)}
       {page.cta && <p style="margin-top:1.5rem"><a class="btn" href={page.cta.href} target="_blank" rel="noopener">{page.cta.label} <span class="arrow" aria-hidden="true">→</span></a></p>}
       {page.cta?.note && <p class="note" set:html={rich(page.cta.note)} />}

@@ -33,6 +33,7 @@ export interface PageDef {
   faq?: Faq[];
   tags?: string[];
   discipline?: string;
+  video?: { vimeo: string; title: string };                       // vidéo Vimeo intégrée à une page texte
   cta?: { label: string; href: string; note?: string };            // bouton principal d'une page texte (ex. don)
   levels?: { name: string; sub: string; filter: string }[];       // gabarit « scolaire » : exemples par niveau → galerie
   lists?: { id: string; label: string; sub: string }[];           // gabarit « newsletter » : listes au choix
@@ -598,7 +599,7 @@ const pages: PageDef[] = [
       "Par des artistes, des intervenant·es, des chercheur·euses et des stagiaires.",
       'Titre et présentation de chaque captation : [à compléter].',
     ],
-    cta: { label: 'Voir un exemple (Vimeo)', href: 'https://vimeo.com/1255228441' },
+    video: { vimeo: '1255228441', title: 'Exemple de captation' },
     source: 'à compléter', audience: 'Tous',
     related: ['actualite', 'temoignages'],
   },

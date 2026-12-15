@@ -117,8 +117,11 @@
 .formats h3 { margin: 0 0 .4rem; }
 
 /* Sous-menu : le nom mène à la page, la flèche déplie les sous-rubriques */
-.nav .sous-menu { display: flex; flex-wrap: wrap; align-items: center; position: relative; }
+.nav .sous-menu { display: flex; flex-wrap: nowrap; align-items: center; position: relative; }
 .sous-menu__btn { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: .5rem .4rem; min-width: 2rem; }
 .nav .sous-menu .vous-menu__panel { right: auto; left: 0; }
-@media (max-width: 52rem) { .sous-menu .vous-menu__panel { flex-basis: 100%; } }
+@media (max-width: 52rem) { .nav .sous-menu { flex-wrap: wrap; } .sous-menu .vous-menu__panel { flex-basis: 100%; } }
 .nav .sous-menu > a:not(.btn) { padding-right: .2rem; }
+
+/* Vidéo intégrée (Ressources) */
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--color-surface-2); margin-bottom: 1.5rem; }
